@@ -1,0 +1,144 @@
+/* ==========================================================================
+   Design Tokens & Base Theme Variables
+   Edit page background, brand colors, borders, and shadows in one place.
+   ========================================================================== */
+
+:root,
+:root[data-ui-version='previous'] {
+  /* Previous (Calm Light) with SP Jain Brand Accents */
+  --bg: #f9fafb;
+  --surface: #ffffff;
+  --surface-subtle: #fcfdfe;
+  --navy: #0b2e59;
+  --accent: #0e4da4;
+  --accent-hover: #0a3c82;
+  --accent-soft: #eaf2fe;
+  --gold: #f59e0b;
+  --warning: #b45309;
+  --warning-soft: #fff8e1;
+  --success: #18a16a;
+  --success-soft: #eafaf3;
+  --border: #e9edf3;
+  --ink: #526076;
+  --ink-strong: #1e293b;
+  --muted: #8993a4;
+  --radius: 16px;
+  --space: 8px;
+  --panel-shadow: 0 2px 4px rgba(26, 39, 67, 0.02);
+  --card-hover-shadow: 0 6px 16px rgba(16, 24, 45, 0.06);
+}
+
+:root[data-ui-version='new'] {
+  /* New (SP Jain Branded Royal Blue & Warm Amber) — edit colors here */
+  --bg: #eef3f9;
+  --surface: #ffffff;
+  --surface-subtle: #f8fafd;
+  --sp-navy: #0b2e59;
+  --sp-ink: #0b2239;
+  --sp-blue: #0e4da4;
+  --sp-blue-hover: #0a3c82;
+  --sp-blue-soft: #eff5ff;
+  --sp-amber: #f59e0b;
+  --sp-amber-deep: #b45309;
+  --sp-amber-soft: #fef9ec;
+  --navy: #0b2239;
+  --accent: #0e4da4;
+  --accent-hover: #0a3c82;
+  --accent-soft: #eff5ff;
+  --gold: #f59e0b;
+  --warning: #b45309;
+  --warning-soft: #fef9ec;
+  --success: #047857;
+  --success-soft: #ecfdf5;
+  --border: #dfe7f2;
+  --ink: #334155;
+  --ink-strong: #0f172a;
+  --muted: #64748b;
+  --panel-shadow:
+    0 10px 26px -6px rgba(11, 34, 57, 0.1),
+    0 4px 10px -3px rgba(11, 34, 57, 0.05);
+  --card-hover-shadow:
+    0 18px 36px -8px rgba(11, 46, 89, 0.15),
+    0 6px 14px -4px rgba(11, 34, 57, 0.07);
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  button:focus-visible,
+  input[type='checkbox']:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  h1 {
+    font-size: 26px;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 15px;
+    letter-spacing: -0.01em;
+  }
+
+  small {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+    font-weight: 500;
+  }
+
+  strong {
+    font-weight: 600;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 18px 0;
+  }
+}
+
+[data-ui-version='new'] h1 {
+  font-size: 23px;
+  color: var(--sp-ink);
+  letter-spacing: -0.02em;
+}
+
+[data-ui-version='new'] h2 {
+  font-size: 15px;
+  color: var(--sp-ink);
+  letter-spacing: -0.012em;
+}

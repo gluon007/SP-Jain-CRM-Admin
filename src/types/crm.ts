@@ -1,0 +1,342 @@
+export type NavGroupId = 'Home' | 'Admissions' | 'Configuration' | 'Administration';
+
+export type NavLayout = 'top' | 'side';
+
+export type UiVersion = 'previous' | 'new';
+
+export type PageId =
+  | 'Dashboard'
+  | 'Registration Details'
+  | 'Application Details'
+  | 'Payments'
+  | 'Documents'
+  | 'Details Update'
+  | 'Programs'
+  | 'Plans'
+  | 'Terms'
+  | 'Campuses'
+  | 'Users & Access'
+  | 'System Administration'
+  | 'Logs & Utilities';
+
+export type CareerCode = 'UG' | 'PG' | 'DR';
+
+export type ActiveInactiveStatus = 'Active' | 'Inactive';
+
+export interface ProgramConfigRow {
+  id: string;
+  programCode: string;
+  description: string;
+  career: CareerCode;
+  status: ActiveInactiveStatus;
+}
+
+export interface PlanConfigRow {
+  id: string;
+  planCode: string;
+  description: string;
+  program: string;
+  career: CareerCode;
+  status: ActiveInactiveStatus;
+}
+
+export interface TermConfigRow {
+  id: string;
+  career: CareerCode;
+  termDescription: string;
+  termCode: string;
+  program: string;
+  status: ActiveInactiveStatus;
+}
+
+export interface CampusConfigRow {
+  id: string;
+  program: string;
+  campus: string;
+  career: CareerCode;
+  term: string;
+  status: ActiveInactiveStatus;
+}
+
+export type PaymentStatusCode = 'Y' | 'Pending' | 'Failed';
+
+export type PaymentChannelTab = 'all' | 'mgb-gmba-ind' | 'payment-new';
+
+export interface PaymentRecord {
+  id: string;
+  applicationNo: string;
+  name: string;
+  program: string;
+  currencyType: string;
+  amountToPay: string;
+  transactionId: string;
+  transactionDesc: string;
+  status: PaymentStatusCode;
+  orderId: string;
+  paidAmount: string;
+  date: string;
+  channel: Exclude<PaymentChannelTab, 'all'>;
+  note?: string;
+}
+
+export type ApplicationStatus =
+  | 'Submitted'
+  | 'Under Review'
+  | 'Pending Documents'
+  | 'Draft';
+
+export type WorkspacePageId =
+  | 'Documents'
+  | 'Details Update'
+  | 'Users & Access'
+  | 'Logs & Utilities';
+
+export type ConfigPageId = 'Programs' | 'Plans' | 'Terms' | 'Campuses';
+
+export interface ReviewNote {
+  id: string;
+  author: string;
+  text: string;
+  createdAt: string;
+}
+
+export type RegistrationCompletionStatus = 'Completed' | 'Incompleted';
+
+export interface EducationBlock {
+  completionYear: string;
+  educationType: string;
+  instituteOrSchool: string;
+  universityOrBoard: string;
+  degree: string;
+  city: string;
+  marksOrGrade: string;
+  typeOfSchooling?: string;
+  gradeType?: string;
+}
+
+export interface SemesterMarkRow {
+  term: string;
+  maxMarks: string;
+  obtainedMarks: string;
+  percentage: string;
+}
+
+export interface EvaluationTestRow {
+  testName: string;
+  score: string;
+  testDate: string;
+  registrationNo: string;
+}
+
+export interface CertificateRow {
+  name: string;
+  issuer: string;
+  year: string;
+  score: string;
+}
+
+export interface FamilyMemberRow {
+  relation: string;
+  name: string;
+  occupation: string;
+  contact: string;
+  email: string;
+}
+
+export interface EmploymentRow {
+  organization: string;
+  designation: string;
+  fromDate: string;
+  toDate: string;
+  duration: string;
+}
+
+export interface DocumentRow {
+  type: string;
+  fileName: string;
+  uploadedDate: string;
+  status: string;
+}
+
+export interface LanguageProficiencyRow {
+  language: string;
+  read: string;
+  write: string;
+  speak: string;
+  certification: string;
+}
+
+export interface UserDetailsData {
+  admissionTermCode: string;
+  plan: string;
+  plan2: string;
+  campusCode: string;
+  dateOfBirth: string;
+  nationalIdType: string;
+  nationalityOther: string;
+  permanentAddress: string;
+  currentAddress: string;
+  passportNumber: string;
+  passportExpiry: string;
+  gender: string;
+  maritalStatus: string;
+  visa: {
+    hasVisa: string;
+    validityPeriod: string;
+    visaInformation: string;
+    country: string;
+    emiratesId: string;
+    visaId: string;
+  };
+  education: {
+    postGraduation: EducationBlock;
+    graduation: EducationBlock;
+    semesterMarks: SemesterMarkRow[];
+    grade12: EducationBlock;
+    grade10: EducationBlock;
+  };
+  evaluationTests: {
+    hasEvaluationTest: string;
+    rows: EvaluationTestRow[];
+  };
+  certificates: CertificateRow[];
+  family: FamilyMemberRow[];
+  employment: {
+    hasWorkExperience: string;
+    rows: EmploymentRow[];
+  };
+  documents: DocumentRow[];
+  other: {
+    fundingPlan: string;
+    fundingSpecify: string;
+    dependentsCount: string;
+    scholarshipDependent: string;
+    campusAccommodation: string;
+    academicAchievements: string;
+    professionalAchievements: string;
+    extraCurricular: string;
+    sportsAchievement: string;
+    postDegreePlan: string;
+    companySponsored: string;
+    classSession: string;
+    physicalDisability: string;
+    languageSpoken: string;
+  };
+  languages: LanguageProficiencyRow[];
+  reference: {
+    referredByAlumni: string;
+    referredByConsultant: string;
+    heardAboutUs: string;
+    consultantName: string;
+    alumniName: string;
+    alumniEmail: string;
+    alumniMobile: string;
+    alumniYear: string;
+    appliedInPast: string;
+    pastBatch: string;
+    pastApplicationNumber: string;
+    preparingOtherExam: string;
+    otherExamAndInstitute: string;
+  };
+  submission: {
+    timezone: string;
+    registrationDate: string;
+    registrationTime: string;
+    submissionDate: string;
+    submissionTime: string;
+    source: string;
+  };
+}
+
+export interface ApplicationRecord {
+  id: string;
+  userId: string;
+  firstName: string;
+  lastName: string;
+  name: string;
+  email: string;
+  contact: string;
+  program: string;
+  programCode: string;
+  admissionCycle: string;
+  campus: string;
+  country: string;
+  nationality: string;
+  state: string;
+  city: string;
+  postalCode: string;
+  date: string;
+  submittedTime?: string;
+  supportReq: 'Yes' | 'No' | '0';
+  applicationStatus: RegistrationCompletionStatus;
+  source: string;
+  progress: number;
+  applicationNumber: string;
+  psApplicationNumber: string;
+  emplId: string;
+  status: ApplicationStatus;
+  reviewer: string;
+  notes?: ReviewNote[];
+  details?: UserDetailsData;
+}
+
+export interface NewApplicationDraft {
+  name: string;
+  email: string;
+  program: string;
+  campus: string;
+}
+
+export interface WorkspaceRow {
+  id: string;
+  name: string;
+  detail: string;
+  extra: string;
+  status: string;
+  date: string;
+  note?: string;
+}
+
+export interface SystemSettings {
+  name: string;
+  email: string;
+  notifications: boolean;
+}
+
+export interface NavGroupConfig {
+  id: NavGroupId;
+  icon: IconName;
+  items: PageId[];
+}
+
+export type IconName =
+  | 'grid'
+  | 'home'
+  | 'search'
+  | 'arrow'
+  | 'file'
+  | 'users'
+  | 'creditCard'
+  | 'folder'
+  | 'edit'
+  | 'sliders'
+  | 'book'
+  | 'layers'
+  | 'calendar'
+  | 'mapPin'
+  | 'settings'
+  | 'activity'
+  | 'shield'
+  | 'alert'
+  | 'clock'
+  | 'check'
+  | 'down'
+  | 'plus'
+  | 'bell'
+  | 'export'
+  | 'sidebar'
+  | 'topnav';
+
+export type BadgeTone = 'green' | 'blue' | 'amber' | 'gray';
+
+export type AppModalState = { type: 'my-account' } | null;

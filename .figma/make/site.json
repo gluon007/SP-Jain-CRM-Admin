@@ -1,0 +1,14 @@
+{
+  "title": "SP Jain Admissions CRM",
+  "description": "An admissions CRM for SP Jain staff to manage applications, review student documents and payments, track decisions, and administer academic programs and access.",
+  "icons": {
+    "icon": "/favicon.png"
+  },
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
