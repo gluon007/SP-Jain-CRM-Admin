@@ -1,5 +1,6 @@
 import type { NavLayout, UiVersion } from '../../types/crm';
 import { Icon } from '../ui/Icon';
+import { InstitutionLogo } from '../ui/InstitutionLogo';
 
 interface HeaderProps {
   navLayout: NavLayout;
@@ -40,18 +41,7 @@ export function Header({
             <Icon name="menu" size={20} />
           </button>
         )}
-        <div
-          className="institution-logo institution-logo-header"
-          role="img"
-          aria-label="SP Jain School of Global Management"
-        >
-          <div className="institution-logo-symbol">
-            <img src="/assets/2ad8e.png" alt="" />
-          </div>
-          <div className="institution-logo-wordmark">
-            <img src="/assets/2e4fc.svg" alt="" width="121" height="61" />
-          </div>
-        </div>
+        <InstitutionLogo variant="header" />
         <div className="brand-divider" />
         <span className="product product-highlight">
           <i aria-hidden="true" />

@@ -1,4 +1,5 @@
 import type { ApplicationRecord, EducationBlock, UserDetailsData } from '../../types/crm';
+import { InstitutionLogo } from '../../components/ui/InstitutionLogo';
 
 interface PrintableApplicationSheetProps {
   record: ApplicationRecord;
@@ -102,14 +103,7 @@ export function PrintableApplicationSheet({
     <article className="print-sheet" aria-label="Printable User Details">
       <header className="print-header">
         <div className="print-brand">
-          <div className="institution-logo" role="img" aria-label="SP Jain School of Global Management">
-            <div className="institution-logo-symbol">
-              <img src="/assets/2ad8e.png" alt="" />
-            </div>
-            <div className="institution-logo-wordmark">
-              <img src="/assets/2e4fc.svg" alt="" width="121" height="61" />
-            </div>
-          </div>
+          <InstitutionLogo />
           <div>
             <h1>Application Details — {record.name}</h1>
             <p>

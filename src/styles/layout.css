@@ -73,10 +73,13 @@ header {
   top: -3px;
   width: 121px;
   height: 61px;
-  mask-image: url('/assets/bd567.png');
+  mask-image: url('../assets/spjain-wordmark-mask.png');
+  -webkit-mask-image: url('../assets/spjain-wordmark-mask.png');
   mask-mode: alpha;
   mask-size: 121px 61px;
+  -webkit-mask-size: 121px 61px;
   mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
 }
 
 .institution-logo-wordmark img {
@@ -920,9 +923,10 @@ footer i {
 
 @media (max-width: 440px) {
   .institution-logo-header {
-    width: 46px;
-    transform: scale(0.66);
-    margin-right: -12px;
+    width: 49px;
+    height: 48px;
+    transform: scale(0.68);
+    margin-right: -14px;
   }
   .institution-logo-header .institution-logo-wordmark {
     display: none;

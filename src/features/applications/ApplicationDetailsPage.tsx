@@ -9,6 +9,7 @@ import { getInitials } from '../../utils/format';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Icon } from '../../components/ui/Icon';
+import { InstitutionLogo } from '../../components/ui/InstitutionLogo';
 import { ApplicationDetailSection } from './ApplicationDetailSection';
 import { PrintableApplicationSheet } from './PrintableApplicationSheet';
 
@@ -312,18 +313,7 @@ export function ApplicationDetailsPage({
           <section className="panel user-details-sheet">
             <div className="panel-heading user-details-header">
               <div className="details-sheet-title">
-                <div
-                  className="institution-logo institution-logo-sm"
-                  role="img"
-                  aria-label="SP Jain School of Global Management"
-                >
-                  <div className="institution-logo-symbol">
-                    <img src="/assets/2ad8e.png" alt="" />
-                  </div>
-                  <div className="institution-logo-wordmark">
-                    <img src="/assets/2e4fc.svg" alt="" width="121" height="61" />
-                  </div>
-                </div>
+                <InstitutionLogo variant="compact" />
                 <div className="panel-heading-title">
                   <span className="panel-heading-icon blue">
                     <Icon name="file" size={15} />
