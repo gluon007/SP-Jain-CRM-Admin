@@ -405,4 +405,22 @@ describe('SP Jain Admissions CRM workflows', () => {
     expect(newBtn).toHaveAttribute('aria-pressed', 'true');
     expect(screen.queryByText(/A clear view of your admissions pipeline/i)).not.toBeInTheDocument();
   });
+
+  it('opens and navigates via mobile slide-over menu drawer', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: 'Open navigation menu' }));
+    const mobileMenu = screen.getByRole('dialog', { name: 'Mobile navigation' });
+    expect(mobileMenu).toBeInTheDocument();
+
+    await user.click(within(mobileMenu).getByRole('button', { name: 'Payments' }));
+    expect(screen.queryByRole('dialog', { name: 'Mobile navigation' })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Payments' })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Open navigation menu' }));
+    expect(screen.getByRole('dialog', { name: 'Mobile navigation' })).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog', { name: 'Mobile navigation' })).not.toBeInTheDocument();
+  });
 });

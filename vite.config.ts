@@ -26,6 +26,7 @@ react(),
       figmaReactRefreshBoundaryFallback(),
       figmaMakeKitPlugin({ storiesGlob: '/src/**/*.stories.{ts,tsx,js,jsx}' }),
       figmaLinkedPackageSourcemaps(),
+      deployedUrlBanner('https://sp-jain-crm-admin.vercel.app/'),
     ],
     resolve: {
       alias: {
@@ -446,6 +447,27 @@ function figmaLinkedPackageSourcemaps(): Plugin {
       })
       delete map.sourceRoot
       return { code: code.replace(sourceMappingUrl, ''), map }
+    },
+  }
+}
+
+/** Prints the deployed application URL alongside Vite's local dev/preview URLs. */
+function deployedUrlBanner(url: string): Plugin {
+  return {
+    name: 'deployed-url-banner',
+    configureServer(server) {
+      const originalPrintUrls = server.printUrls.bind(server)
+      server.printUrls = () => {
+        originalPrintUrls()
+        server.config.logger.info(`  ➜  Live:     ${url}`)
+      }
+    },
+    configurePreviewServer(server) {
+      const originalPrintUrls = server.printUrls.bind(server)
+      server.printUrls = () => {
+        originalPrintUrls()
+        server.config.logger.info(`  ➜  Live:     ${url}`)
+      }
     },
   }
 }

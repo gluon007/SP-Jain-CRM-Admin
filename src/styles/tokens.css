@@ -76,6 +76,7 @@
     background: var(--bg);
     color: var(--ink);
     font-weight: 500;
+    overflow-x: clip;
   }
 
   button {

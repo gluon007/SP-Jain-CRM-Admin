@@ -429,6 +429,7 @@ nav {
 main.main-top-nav {
   max-width: 1640px;
   width: 100%;
+  min-width: 0;
   padding: 22px 28px 0;
   margin: 0 auto;
 }
@@ -436,8 +437,75 @@ main.main-top-nav {
 main.main-side-nav {
   max-width: none;
   width: 100%;
+  min-width: 0;
   padding: 22px 28px 0;
   margin: 0;
+}
+
+.mobile-menu-btn {
+  display: none;
+}
+
+/* Mobile Slide-Over Navigation Drawer */
+.mobile-nav-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 34, 57, 0.42);
+  backdrop-filter: blur(2px);
+  z-index: 70;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.mobile-nav-drawer {
+  width: min(300px, 86vw);
+  height: 100%;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  box-shadow: 12px 0 36px rgba(11, 34, 57, 0.18);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  animation: mobileDrawerSlideIn 180ms ease-out;
+}
+
+.mobile-nav-drawer .panel-heading {
+  padding: 12px 16px;
+  border-radius: 0;
+}
+
+.mobile-nav-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+
+.mobile-nav-meta .academic {
+  display: inline-flex;
+  margin-left: 0;
+  color: var(--muted);
+}
+
+[data-ui-version='new'] .mobile-nav-meta .academic b {
+  color: var(--sp-navy);
+}
+
+.mobile-nav-drawer .side-nav-scroll {
+  padding: 14px 12px 24px;
+}
+
+@keyframes mobileDrawerSlideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
 }
 
 .breadcrumb {
@@ -709,11 +777,23 @@ footer i {
   padding: 3px 10px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   header {
     padding: 0 16px;
   }
+  .environment,
+  .environment-highlight {
+    display: none;
+  }
+  .mobile-nav-meta .environment-highlight {
+    display: inline-flex;
+  }
+  nav {
+    height: auto;
+    min-height: 44px;
+  }
   .nav-inner {
+    flex-wrap: wrap;
     padding: 6px 12px;
   }
   .side-shell {
@@ -727,20 +807,124 @@ footer i {
   }
   main.main-top-nav,
   main.main-side-nav {
-    padding: 18px 16px 0;
+    padding: 14px 12px 0;
   }
   .academic {
     display: none;
   }
+  .mobile-nav-meta .academic {
+    display: inline-flex;
+  }
 }
 
 @media (max-width: 760px) {
+  header,
+  [data-ui-version='new'] header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: 52px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+  }
+  .brand {
+    gap: 8px;
+    min-width: 0;
+  }
+  .brand-divider,
+  .header-divider,
+  .layout-toggle-btn,
+  .profile > span:not(.avatar),
+  .profile svg {
+    display: none;
+  }
+  .institution-logo-header {
+    transform: scale(0.6);
+    margin-right: -40px;
+  }
+  .product {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  [data-ui-version='new'] .product.product-highlight {
+    padding: 3px 8px;
+    font-size: 11px;
+    gap: 5px;
+  }
+  .header-right {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .icon-button {
+    width: 32px;
+    height: 32px;
+  }
+  .version-toggle-btn {
+    padding: 4px 7px;
+    font-size: 10.5px;
+  }
+  .profile {
+    padding: 2px;
+  }
+  .profile .avatar {
+    width: 30px;
+    height: 30px;
+    font-size: 10.5px;
+  }
+  nav,
+  [data-ui-version='new'] nav,
+  .side-shell > .side-nav {
+    display: none;
+  }
+  main.main-top-nav,
+  main.main-side-nav {
+    padding: 12px 12px 0;
+  }
+  .breadcrumb {
+    font-size: 11px;
+    margin-bottom: 4px;
+    gap: 6px;
+  }
+  .page-heading {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  h1,
+  [data-ui-version='new'] h1 {
+    font-size: 18px;
+  }
+  .page-heading .actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .page-heading .actions .btn {
+    flex: 1 1 auto;
+    min-height: 32px;
+    padding: 6px 10px;
+    font-size: 11.5px;
+  }
   footer {
-    gap: 12px;
+    gap: 6px;
+    padding: 14px 0 18px;
+    margin-top: 16px;
     flex-direction: column;
   }
-  .nav-item:last-of-type .dropdown {
-    left: auto;
-    right: 0;
+}
+
+@media (max-width: 440px) {
+  .institution-logo-header {
+    width: 46px;
+    transform: scale(0.66);
+    margin-right: -12px;
+  }
+  .institution-logo-header .institution-logo-wordmark {
+    display: none;
   }
 }

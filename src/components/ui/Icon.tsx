@@ -134,6 +134,11 @@ const ICON_PATHS: Record<IconName, React.ReactNode> = {
       <path d="M3 9h18" />
     </>
   ),
+  menu: (
+    <>
+      <path d="M4 6h16M4 12h16M4 18h16" />
+    </>
+  ),
 };
 
 interface IconProps {

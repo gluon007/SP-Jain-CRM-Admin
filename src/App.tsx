@@ -20,6 +20,7 @@ import type {
 import { downloadCsv } from './utils/csv';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
+import { MobileNavDrawer } from './components/layout/MobileNavDrawer';
 import { Navbar } from './components/layout/Navbar';
 import { PageHeader } from './components/layout/PageHeader';
 import { SidebarNav } from './components/layout/SidebarNav';
@@ -48,6 +49,7 @@ export default function App() {
   const [programFilter, setProgramFilter] = useState('All');
   const [modal, setModal] = useState<AppModalState>(null);
   const [newAppDrawerOpen, setNewAppDrawerOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [settings, setSettings] = useState<SystemSettings>(DEFAULT_SYSTEM_SETTINGS);
 
   const { toast, notify, dismiss } = useToast();
@@ -265,6 +267,8 @@ export default function App() {
       <Header
         navLayout={navLayout}
         uiVersion={uiVersion}
+        mobileMenuOpen={mobileMenuOpen}
+        onToggleMobileMenu={() => setMobileMenuOpen((prev) => !prev)}
         onToggleNavLayout={() =>
           setNavLayout((prev) => (prev === 'top' ? 'side' : 'top'))
         }
@@ -291,6 +295,14 @@ export default function App() {
           <SidebarNav currentPage={page} onNavigate={(next) => navigate(next)} />
           {mainContent}
         </div>
+      )}
+
+      {mobileMenuOpen && (
+        <MobileNavDrawer
+          currentPage={page}
+          onNavigate={(next) => navigate(next)}
+          onClose={() => setMobileMenuOpen(false)}
+        />
       )}
 
       {newAppDrawerOpen && (

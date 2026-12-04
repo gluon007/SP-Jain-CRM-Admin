@@ -335,7 +335,8 @@ export type IconName =
   | 'bell'
   | 'export'
   | 'sidebar'
-  | 'topnav';
+  | 'topnav'
+  | 'menu';
 
 export type BadgeTone = 'green' | 'blue' | 'amber' | 'gray';
 
