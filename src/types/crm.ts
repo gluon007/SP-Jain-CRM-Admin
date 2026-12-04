@@ -336,7 +336,9 @@ export type IconName =
   | 'export'
   | 'sidebar'
   | 'topnav'
-  | 'menu';
+  | 'menu'
+  | 'eye'
+  | 'printer';
 
 export type BadgeTone = 'green' | 'blue' | 'amber' | 'gray';
 

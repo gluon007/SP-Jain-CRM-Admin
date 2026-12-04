@@ -5,6 +5,7 @@ export type InstitutionLogoVariant = 'default' | 'header' | 'compact';
 
 interface InstitutionLogoProps {
   variant?: InstitutionLogoVariant;
+  decorative?: boolean;
 }
 
 const VARIANT_CLASSES: Record<InstitutionLogoVariant, string> = {
@@ -14,12 +15,16 @@ const VARIANT_CLASSES: Record<InstitutionLogoVariant, string> = {
 };
 
 /** Renders the SP Jain emblem and masked wordmark using Vite-bundled assets. */
-export function InstitutionLogo({ variant = 'default' }: InstitutionLogoProps) {
+export function InstitutionLogo({
+  variant = 'default',
+  decorative = false,
+}: InstitutionLogoProps) {
   return (
     <div
       className={VARIANT_CLASSES[variant]}
-      role="img"
-      aria-label="SP Jain School of Global Management"
+      role={decorative ? undefined : 'img'}
+      aria-label={decorative ? undefined : 'SP Jain School of Global Management'}
+      aria-hidden={decorative ? true : undefined}
     >
       <div className="institution-logo-symbol">
         <img src={logoSymbolUrl} alt="" />

@@ -139,7 +139,7 @@ describe('SP Jain Admissions CRM workflows', () => {
     expect(screen.queryByRole('button', { name: /Change reviewer/i })).not.toBeInTheDocument();
   });
 
-  it('keeps only one section active/expanded at a time and renders formal print dossier', async () => {
+  it('renders 6 FDS registration tabs without left sidebar and renders formal print dossier', async () => {
     const user = userEvent.setup();
     render(<App />);
 
@@ -147,23 +147,25 @@ describe('SP Jain Admissions CRM workflows', () => {
     await user.click(within(ananyaRow).getByRole('button', { name: 'View' }));
     expect(screen.getByRole('heading', { name: 'Application Details' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'User Details' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Sections' })).not.toBeInTheDocument();
 
-    const personalNavBtn = screen
-      .getAllByRole('button', { name: /Personal Details/i })
-      .find((el) => el.classList.contains('section-nav-item'))!;
-    const eduNavBtn = screen
-      .getAllByRole('button', { name: /Educational Details/i })
-      .find((el) => el.classList.contains('section-nav-item'))!;
+    const tabs = screen.getAllByRole('tab');
+    expect(tabs).toHaveLength(6);
 
-    // Only Personal Details is active initially
-    expect(personalNavBtn).toHaveAttribute('aria-current', 'true');
-    expect(eduNavBtn).not.toHaveAttribute('aria-current');
+    const personalTab = screen.getByRole('tab', { name: /Personal/i });
+    const eduTab = screen.getByRole('tab', { name: /Academic/i });
+
+    // Only Personal tab is active initially
+    expect(personalTab).toHaveAttribute('aria-selected', 'true');
+    expect(eduTab).toHaveAttribute('aria-selected', 'false');
+    expect(screen.getByText('Step 1: Personal Details')).toBeInTheDocument();
     expect(screen.getByText('Passport Number')).toBeInTheDocument();
 
-    // Clicking Educational Details makes ONLY Educational Details active & expanded
-    await user.click(eduNavBtn);
-    expect(eduNavBtn).toHaveAttribute('aria-current', 'true');
-    expect(personalNavBtn).not.toHaveAttribute('aria-current');
+    // Clicking Academic switches to Step 2: Educational Details (academics, certificates, tests)
+    await user.click(eduTab);
+    expect(eduTab).toHaveAttribute('aria-selected', 'true');
+    expect(personalTab).toHaveAttribute('aria-selected', 'false');
+    expect(screen.getByText('Step 2: Educational Details')).toBeInTheDocument();
     expect(screen.queryByText('Passport Number')).not.toBeInTheDocument();
     expect(screen.getAllByText('Post-Graduation Details').length).toBeGreaterThanOrEqual(1);
 
@@ -175,18 +177,32 @@ describe('SP Jain Admissions CRM workflows', () => {
     expect(within(printSheet).getByText('Singapore Standard Time (SGT)')).toBeInTheDocument();
 
     // Edit mode, Print & Save, and review notes (no application Accept/Reject approval UI)
-    await user.click(personalNavBtn);
+    await user.click(personalTab);
     await user.click(screen.getByRole('button', { name: 'Edit record' }));
     await user.selectOptions(screen.getByLabelText('Gender'), 'Female');
     const psInput = screen.getByLabelText('PS Application Number');
     await user.clear(psInput);
     await user.type(psInput, 'PS998877');
-    await user.click(screen.getByRole('button', { name: /Print & Save Record/i }));
+    await user.click(screen.getByRole('button', { name: /Download \/ Print PDF/i }));
 
     expect(screen.getAllByText('Female').length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText('PS998877').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText(/PS App No: PS998877/)).toBeInTheDocument();
-    expect(within(printSheet).getByText('PS998877')).toBeInTheDocument();
+    expect(
+      within(screen.getByRole('region', { name: 'Applicant summary' })).getByText('PS998877'),
+    ).toBeInTheDocument();
+    expect(within(printSheet).getAllByText('PS998877').length).toBeGreaterThanOrEqual(1);
+    expect(within(printSheet).getByText('Official Admissions Dossier')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Preview PDF/i }));
+    const previewDialog = screen.getByRole('dialog', { name: 'SP Jain PDF Export Preview' });
+    expect(
+      within(previewDialog).getByRole('img', { name: 'SP Jain School of Global Management' }),
+    ).toBeInTheDocument();
+    expect(within(previewDialog).getByText('Application Dossier — Ananya Sharma')).toBeInTheDocument();
+    expect(previewDialog.querySelector('.print-watermark')).toBeInTheDocument();
+    await user.click(within(previewDialog).getByRole('button', { name: /Download \/ Print PDF/i }));
+    await user.click(within(previewDialog).getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog', { name: 'SP Jain PDF Export Preview' })).not.toBeInTheDocument();
 
     expect(screen.queryByRole('button', { name: /Accept application/i })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Reject application/i })).not.toBeInTheDocument();
@@ -239,7 +255,9 @@ describe('SP Jain Admissions CRM workflows', () => {
     await user.click(screen.getByRole('button', { name: 'Save Record' }));
 
     expect(screen.getByText('Read-only')).toBeInTheDocument();
-    expect(screen.getByText(/PS App No: PS445566/)).toBeInTheDocument();
+    expect(
+      within(screen.getByRole('region', { name: 'Applicant summary' })).getByText('PS445566'),
+    ).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Back to applications/i }));
     const kabirRow = screen.getByText('Kabir').closest('tr')!;
