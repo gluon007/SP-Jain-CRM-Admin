@@ -32,6 +32,14 @@ const SAMPLE_APPLICANTS = [
   'Diya Nair',
   'Arjun Malhotra',
   'Sana Ahmed',
+  'Devansh Joshi',
+  'Meera Krishnan',
+  'Reyansh Kulkarni',
+  'Tara Bhatia',
+  'Aditi Deshmukh',
+  'Pranav Iyer',
+  'Naina Reddy',
+  'Zoya Khan',
 ] as const;
 
 const INITIAL_STATUSES: ApplicationRecord['status'][] = [
@@ -43,6 +51,14 @@ const INITIAL_STATUSES: ApplicationRecord['status'][] = [
   'Submitted',
   'Submitted',
   'Submitted',
+  'Draft',
+  'Draft',
+  'Draft',
+  'Draft',
+  'Draft',
+  'Draft',
+  'Draft',
+  'Draft',
 ];
 
 const PROGRAM_CODES: Record<string, string> = {

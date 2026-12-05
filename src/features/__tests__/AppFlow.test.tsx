@@ -49,7 +49,7 @@ describe('SP Jain Admissions CRM workflows', () => {
     await user.click(screen.getByRole('button', { name: /MGB/i }));
     expect(screen.getByRole('heading', { name: 'Registration Details' })).toBeInTheDocument();
     expect((screen.getByLabelText('Select Program') as HTMLSelectElement).value).toBe('MGB');
-    expect(screen.getByText('3 applications')).toBeInTheDocument();
+    expect(screen.getByText('6 applications')).toBeInTheDocument();
 
     // Full 23 registration columns render on Registration Details
     for (const header of EXPECTED_TABLE_HEADERS) {
@@ -59,6 +59,12 @@ describe('SP Jain Admissions CRM workflows', () => {
         }),
       ).toBeInTheDocument();
     }
+
+    // Return Home and verify Drafts pipeline stage filters to 8 Draft applications
+    await user.click(screen.getByRole('button', { name: 'Home' }));
+    await user.click(screen.getByRole('button', { name: /^Drafts\s+8/i }));
+    expect((screen.getByLabelText('Filter status') as HTMLSelectElement).value).toBe('Draft');
+    expect(screen.getByText('8 applications')).toBeInTheDocument();
 
     // Return Home and verify View submitted CTA filters to Submitted
     await user.click(screen.getByRole('button', { name: 'Home' }));
@@ -101,11 +107,11 @@ describe('SP Jain Admissions CRM workflows', () => {
 
     // Clear all resets via chip bar
     await user.click(screen.getByRole('button', { name: 'Clear all' }));
-    expect(screen.getByText('8 applications')).toBeInTheDocument();
+    expect(screen.getByText('16 applications')).toBeInTheDocument();
 
     // Filter by Program inline & open More filters for Admission Cycle
     await user.selectOptions(screen.getByLabelText('Select Program'), 'MGB');
-    expect(screen.getByText('3 applications')).toBeInTheDocument();
+    expect(screen.getByText('6 applications')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /More filters/i }));
     expect(screen.getByLabelText('Admission Cycle')).toBeInTheDocument();

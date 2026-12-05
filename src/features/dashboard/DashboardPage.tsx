@@ -82,7 +82,7 @@ export function DashboardPage({
     {
       label: 'Submitted applications',
       value: String(stats.submitted),
-      detail: `${stats.pendingDocs} awaiting documents`,
+      detail: `${stats.drafts} drafts · ${stats.pendingDocs} awaiting docs`,
       icon: 'clock',
       toneClass: 'kpi-amber',
       onClick: () => onNavigate('Registration Details', 'Submitted'),
@@ -147,6 +147,15 @@ export function DashboardPage({
       tone: 'attn-blue',
       target: 'Registration Details',
       filter: 'Submitted',
+    },
+    {
+      title: 'Draft applications',
+      subtitle: 'Incomplete registrations saved in draft status',
+      count: stats.drafts,
+      icon: 'clock',
+      tone: 'attn-amber',
+      target: 'Registration Details',
+      filter: 'Draft',
     },
     {
       title: 'Documents pending verification',
@@ -294,7 +303,11 @@ export function DashboardPage({
               <h2>Needs attention</h2>
             </div>
             <span className="attention-total-pill">
-              {stats.submitted + pendingDocsCount + pendingUpdatesCount + stats.pendingPayments}{' '}
+              {stats.submitted +
+                stats.drafts +
+                pendingDocsCount +
+                pendingUpdatesCount +
+                stats.pendingPayments}{' '}
               open
             </span>
           </div>
