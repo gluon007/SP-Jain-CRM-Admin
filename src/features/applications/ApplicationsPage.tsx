@@ -170,60 +170,29 @@ export function ApplicationsPage({
   const visibleIds = pagedRows.map((row) => row.id);
 
   const activeChips: Array<{ label: string; onClear: () => void }> = [];
-  if (query.trim()) {
+  const pushChip = (label: string, reset: () => void) =>
     activeChips.push({
-      label: `Search: "${query.trim()}"`,
+      label,
       onClear: () => {
-        onQueryChange('');
+        reset();
         setPageNumber(1);
       },
     });
-  }
-  if (statusFilter !== 'All') {
-    activeChips.push({
-      label: `Status: ${statusFilter}`,
-      onClear: () => {
-        onStatusFilterChange('All');
-        setPageNumber(1);
-      },
-    });
-  }
+
+  if (query.trim()) pushChip(`Search: "${query.trim()}"`, () => onQueryChange(''));
+  if (statusFilter !== 'All') pushChip(`Status: ${statusFilter}`, () => onStatusFilterChange('All'));
   if (programFilter !== 'All') {
-    activeChips.push({
-      label: `Program: ${programFilter}`,
-      onClear: () => {
-        onProgramFilterChange('All');
-        setCycleFilter('All');
-        setPageNumber(1);
-      },
+    pushChip(`Program: ${programFilter}`, () => {
+      onProgramFilterChange('All');
+      setCycleFilter('All');
     });
   }
-  if (cycleFilter !== 'All') {
-    activeChips.push({
-      label: `Cycle: ${cycleFilter}`,
-      onClear: () => {
-        setCycleFilter('All');
-        setPageNumber(1);
-      },
-    });
-  }
-  if (psAppQuery.trim()) {
-    activeChips.push({
-      label: `PS App No: ${psAppQuery.trim()}`,
-      onClear: () => {
-        setPsAppQuery('');
-        setPageNumber(1);
-      },
-    });
-  }
+  if (cycleFilter !== 'All') pushChip(`Cycle: ${cycleFilter}`, () => setCycleFilter('All'));
+  if (psAppQuery.trim()) pushChip(`PS App No: ${psAppQuery.trim()}`, () => setPsAppQuery(''));
   if (startDate.trim() || endDate.trim()) {
-    activeChips.push({
-      label: `Date: ${startDate || '…'} – ${endDate || '…'}`,
-      onClear: () => {
-        setStartDate('');
-        setEndDate('');
-        setPageNumber(1);
-      },
+    pushChip(`Date: ${startDate || '…'} – ${endDate || '…'}`, () => {
+      setStartDate('');
+      setEndDate('');
     });
   }
 

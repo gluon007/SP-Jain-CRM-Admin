@@ -169,12 +169,16 @@ describe('SP Jain Admissions CRM workflows', () => {
     expect(screen.queryByText('Passport Number')).not.toBeInTheDocument();
     expect(screen.getAllByText('Post-Graduation Details').length).toBeGreaterThanOrEqual(1);
 
-    // Formal print dossier includes all 12 headings & SGT timezone independently of screen UI
+    // Formal print dossier includes all 12 blue-header sections, Yes/No chips & SGT timezone
     const printSheet = screen.getByRole('article', { name: 'Printable User Details' });
     expect(within(printSheet).getByText('Personal Details')).toBeInTheDocument();
     expect(within(printSheet).getByText('Educational Details')).toBeInTheDocument();
     expect(within(printSheet).getByText('Reference Details')).toBeInTheDocument();
     expect(within(printSheet).getByText('Singapore Standard Time (SGT)')).toBeInTheDocument();
+    expect(printSheet.querySelectorAll('.print-section-head')).toHaveLength(12);
+    expect(printSheet.querySelectorAll('.print-chip-yes').length).toBeGreaterThanOrEqual(1);
+    expect(printSheet.querySelectorAll('.print-chip-no').length).toBeGreaterThanOrEqual(1);
+    expect(printSheet.querySelectorAll('.print-row-inline').length).toBeGreaterThanOrEqual(1);
 
     // Edit mode, Print & Save, and review notes (no application Accept/Reject approval UI)
     await user.click(personalTab);
@@ -191,14 +195,14 @@ describe('SP Jain Admissions CRM workflows', () => {
       within(screen.getByRole('region', { name: 'Applicant summary' })).getByText('PS998877'),
     ).toBeInTheDocument();
     expect(within(printSheet).getAllByText('PS998877').length).toBeGreaterThanOrEqual(1);
-    expect(within(printSheet).getByText('Official Admissions Dossier')).toBeInTheDocument();
+    expect(within(printSheet).getByText('ONLINE APPLICATION DETAILS (2018-19)')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Preview PDF/i }));
     const previewDialog = screen.getByRole('dialog', { name: 'SP Jain PDF Export Preview' });
     expect(
       within(previewDialog).getByRole('img', { name: 'SP Jain School of Global Management' }),
     ).toBeInTheDocument();
-    expect(within(previewDialog).getByText('Application Dossier — Ananya Sharma')).toBeInTheDocument();
+    expect(within(previewDialog).getByRole('heading', { name: 'Ananya Sharma' })).toBeInTheDocument();
     expect(previewDialog.querySelector('.print-watermark')).toBeInTheDocument();
     await user.click(within(previewDialog).getByRole('button', { name: /Download \/ Print PDF/i }));
     await user.click(within(previewDialog).getByRole('button', { name: 'Close' }));
@@ -247,7 +251,11 @@ describe('SP Jain Admissions CRM workflows', () => {
     expect(screen.queryByRole('dialog', { name: 'New Application' })).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Application Details' })).toBeInTheDocument();
     expect(screen.getByText('Editing')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Kabir Verma' })).toBeInTheDocument();
+    expect(
+      within(screen.getByRole('region', { name: 'Applicant summary' })).getByRole('heading', {
+        name: 'Kabir Verma',
+      }),
+    ).toBeInTheDocument();
 
     const psInput = screen.getByLabelText('PS Application Number');
     await user.clear(psInput);

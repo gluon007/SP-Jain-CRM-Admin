@@ -17,7 +17,7 @@ import type {
   UiVersion,
   WorkspacePageId,
 } from './types/crm';
-import { downloadCsv } from './utils/csv';
+import { exportApplicationsCsv } from './features/applications/exportApplications';
 import { Footer } from './components/layout/Footer';
 import { Header } from './components/layout/Header';
 import { MobileNavDrawer } from './components/layout/MobileNavDrawer';
@@ -97,55 +97,7 @@ export default function App() {
   };
 
   const handleExportApplications = (rowsToExport: ApplicationRecord[] = records) => {
-    downloadCsv(
-      'registration-details.csv',
-      [
-        'S.No',
-        'Support Req',
-        'User ID',
-        'Program',
-        'Admission Cycle',
-        'First Name',
-        'Last Name',
-        'Email',
-        'Contact',
-        'Country',
-        'Nationality',
-        'State',
-        'City',
-        'Postal Code',
-        'Date',
-        'Application Status',
-        'Source',
-        'Progress(in %)',
-        'Application Number',
-        'PS Application Number',
-        'Empl ID',
-      ],
-      rowsToExport.map((record, index) => [
-        index + 1,
-        record.supportReq,
-        record.userId,
-        record.programCode,
-        record.admissionCycle,
-        record.firstName,
-        record.lastName,
-        record.email,
-        record.contact,
-        record.country,
-        record.nationality,
-        record.state,
-        record.city,
-        record.postalCode,
-        record.date,
-        record.applicationStatus,
-        record.source,
-        `${record.progress}%`,
-        record.applicationNumber,
-        record.psApplicationNumber,
-        record.emplId,
-      ]),
-    );
+    exportApplicationsCsv(rowsToExport);
     notify('Registration records exported');
   };
 

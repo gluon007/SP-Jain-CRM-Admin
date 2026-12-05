@@ -10,32 +10,97 @@ interface PrintableApplicationSheetProps {
 function PrintSection({
   index,
   title,
+  count,
+  compact = false,
   children,
 }: {
   index: string;
   title: string;
+  count?: number;
+  compact?: boolean;
   children: ReactNode;
 }) {
   return (
-    <section className="print-section">
-      <h2 className="print-section-title">
-        <span className="print-section-index">{index}.</span> {title}
-      </h2>
-      {children}
+    <section className={compact ? 'print-section print-section-compact' : 'print-section'}>
+      <div className="print-section-head">
+        <div className="print-section-head-left">
+          <span className="print-section-num">{index}</span>
+          <h2>{title}</h2>
+        </div>
+        {count !== undefined && (
+          <span className="print-section-count">
+            {count} {count === 1 ? 'record' : 'records'}
+          </span>
+        )}
+      </div>
+      <div className="print-section-body">{children}</div>
     </section>
   );
 }
 
-function PrintGrid({ items }: { items: Array<[string, string]> }) {
+/** Formats Yes/No values into semantic green/yellow chips and breaks `- bullet` text cleanly. */
+function PrintValue({ raw }: { raw: string }) {
+  const value = raw?.trim() ?? '';
+  if (!value || value === '--Please Select--') {
+    return <span className="print-muted">Not provided</span>;
+  }
+
+  if (/^yes$/i.test(value)) {
+    return <span className="print-chip print-chip-yes">Yes</span>;
+  }
+  if (/^no$/i.test(value)) {
+    return <span className="print-chip print-chip-no">No</span>;
+  }
+  if (/^(submitted|uploaded|verified|paid|completed)$/i.test(value)) {
+    return <span className="print-chip print-chip-yes">{value}</span>;
+  }
+  if (/^(pending|under review|draft|awaited)$/i.test(value)) {
+    return <span className="print-chip print-chip-no">{value}</span>;
+  }
+
+  // Format pasted "- item - item" achievement lists into clean bullets
+  if (value.startsWith('- ') && value.includes(' - ')) {
+    const items = value
+      .split(/\s+-\s+/)
+      .map((item) => item.replace(/^-\s*/, '').trim())
+      .filter(Boolean);
+    if (items.length > 1) {
+      return (
+        <ul className="print-bullets">
+          {items.map((item, idx) => (
+            <li key={idx}>{item}</li>
+          ))}
+        </ul>
+      );
+    }
+  }
+
+  return <>{value}</>;
+}
+
+function PrintGrid({
+  items,
+  columns = 3,
+}: {
+  items: Array<[string, string]>;
+  columns?: 2 | 3;
+}) {
   return (
-    <div className="print-grid">
+    <div className={columns === 2 ? 'print-grid print-grid-2' : 'print-grid'}>
       {items.map(([label, value]) => {
-        const displayValue = value || '—';
-        const isWide = label.length > 42 || displayValue.length > 72;
+        const clean = value?.trim() ?? '';
+        const isYesNo = /^(yes|no)$/i.test(clean);
+        const isWide = label.length > 42 || clean.length > 52;
+        const classes = ['print-row'];
+        if (isYesNo) classes.push('print-row-inline');
+        if (isWide || (isYesNo && label.length > 34)) classes.push('print-row-wide');
+
         return (
-          <div className={isWide ? 'print-row print-row-wide' : 'print-row'} key={label}>
+          <div className={classes.join(' ')} key={label}>
             <span className="print-label">{label}:</span>
-            <span className="print-value">{displayValue}</span>
+            <span className="print-value">
+              <PrintValue raw={value} />
+            </span>
           </div>
         );
       })}
@@ -69,7 +134,9 @@ function PrintTable({
         {rows.map((cells, rowIndex) => (
           <tr key={rowIndex}>
             {cells.map((cell, cellIndex) => (
-              <td key={cellIndex}>{cell || '—'}</td>
+              <td key={cellIndex}>
+                <PrintValue raw={cell} />
+              </td>
             ))}
           </tr>
         ))}
@@ -123,10 +190,13 @@ export function PrintableApplicationSheet({
   record,
   details,
 }: PrintableApplicationSheetProps) {
-  const exportTimestamp = new Date().toLocaleDateString('en-GB', {
+  const exportTimestamp = new Date().toLocaleString('en-GB', {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
   });
 
   return (
@@ -134,44 +204,44 @@ export function PrintableApplicationSheet({
       <div className="print-watermark" aria-hidden="true">
         <InstitutionLogo decorative />
       </div>
-      <div className="print-header">
+
+      <table className="print-layout-table" role="presentation">
+        <tbody>
+          <tr>
+            <td className="print-layout-cell">
+              <div className="print-header">
         <div className="print-masthead">
-          <div className="print-brand-lockup">
-            <InstitutionLogo />
-            <div className="print-brand-copy">
-              <span className="print-brand-title">Official Admissions Dossier</span>
-              <span className="print-brand-subtitle">
-                Office of Admissions · Dubai · Mumbai · Singapore · Sydney
-              </span>
-            </div>
-          </div>
+          <InstitutionLogo />
           <div className="print-doc-ref">
-            <div>Application No: {record.applicationNumber || '—'}</div>
+            <span className="print-doc-eyebrow">ONLINE APPLICATION DETAILS (2018-19)</span>
+            <div>Application No: {record.applicationNumber || 'Not generated'}</div>
             <div>Generated {exportTimestamp}</div>
           </div>
         </div>
 
         <div className="print-applicant-header">
           <div className="print-applicant-main">
-            <p className="print-program-line">
-              {record.programCode} · {record.admissionCycle} · Campus: {details.campusCode}
-            </p>
-            <h1>Application Dossier — {record.name}</h1>
+            <h1>{record.name}</h1>
             <p className="print-applicant-sub">
-              User ID: {record.userId} · PS Application No: {record.psApplicationNumber || '—'} ·
-              Applied: {record.date || '—'}
+              {record.email} · {record.contact}
             </p>
           </div>
-          <div className="print-meta">
-            <span className="print-status-tag print-status-primary">
-              {record.applicationStatus} ({record.progress}%)
-            </span>
-            <span className="print-status-tag print-status-accent">{record.status}</span>
+          <div className="print-applicant-facts">
+            <div>
+              <span>User ID</span>
+              <strong>{record.userId}</strong>
+            </div>
+            <div>
+              <span>Applied</span>
+              <strong>
+                {record.date || '—'} · {record.source}
+              </strong>
+            </div>
           </div>
         </div>
       </div>
 
-      <PrintSection index="1" title="Personal Details">
+      <PrintSection index="01" title="Personal Details">
         <PrintGrid
           items={[
             ['Employee ID', record.emplId],
@@ -204,7 +274,7 @@ export function PrintableApplicationSheet({
         />
       </PrintSection>
 
-      <PrintSection index="2" title="Visa Details">
+      <PrintSection index="02" title="Visa Details" compact>
         <PrintGrid
           items={[
             ['Do you have VISA?', details.visa.hasVisa],
@@ -217,17 +287,17 @@ export function PrintableApplicationSheet({
         />
       </PrintSection>
 
-      <PrintSection index="3" title="Educational Details">
+      <PrintSection index="03" title="Educational Details">
         <PrintEducationBlock
           title="Post-Graduation Details"
           block={details.education.postGraduation}
-          degreeLabel="Post_Graduation Degree"
+          degreeLabel="Post-Graduation Degree"
           marksLabel="Post-Graduation Marks"
         />
         <PrintEducationBlock
           title="Graduation Details"
           block={details.education.graduation}
-          degreeLabel="UnderGraduate Degree"
+          degreeLabel="Undergraduate Degree"
           marksLabel="Graduation Marks"
         />
         <div className="print-subblock">
@@ -256,7 +326,12 @@ export function PrintableApplicationSheet({
         />
       </PrintSection>
 
-      <PrintSection index="4" title="Evaluation Test Details">
+      <PrintSection
+        index="04"
+        title="Evaluation Test Details"
+        count={details.evaluationTests.rows.length}
+        compact
+      >
         <PrintGrid
           items={[['Any Evaluation Test', details.evaluationTests.hasEvaluationTest]]}
         />
@@ -271,14 +346,19 @@ export function PrintableApplicationSheet({
         />
       </PrintSection>
 
-      <PrintSection index="5" title="Additional Certificate Details">
+      <PrintSection
+        index="05"
+        title="Additional Certificate Details"
+        count={details.certificates.length}
+        compact
+      >
         <PrintTable
           headers={['Certificate Name', 'Issuing Organization', 'Year', 'Grade / Score']}
           rows={details.certificates.map((r) => [r.name, r.issuer, r.year, r.score])}
         />
       </PrintSection>
 
-      <PrintSection index="6" title="Family Details">
+      <PrintSection index="06" title="Family Details" count={details.family.length} compact>
         <PrintTable
           headers={['Relation', 'Name', 'Occupation', 'Contact', 'Email']}
           rows={details.family.map((r) => [
@@ -291,7 +371,12 @@ export function PrintableApplicationSheet({
         />
       </PrintSection>
 
-      <PrintSection index="7" title="Employment Details">
+      <PrintSection
+        index="07"
+        title="Employment Details"
+        count={details.employment.rows.length}
+        compact
+      >
         <PrintGrid
           items={[['Do you have any work experience', details.employment.hasWorkExperience]]}
         />
@@ -307,7 +392,7 @@ export function PrintableApplicationSheet({
         />
       </PrintSection>
 
-      <PrintSection index="8" title="Document Details">
+      <PrintSection index="08" title="Document Details" count={details.documents.length} compact>
         <PrintTable
           headers={['Document Type', 'File Name', 'Uploaded Date', 'Status']}
           rows={details.documents.map((r) => [r.type, r.fileName, r.uploadedDate, r.status])}
@@ -315,8 +400,9 @@ export function PrintableApplicationSheet({
         />
       </PrintSection>
 
-      <PrintSection index="9" title="Other Details">
+      <PrintSection index="09" title="Other Details">
         <PrintGrid
+          columns={2}
           items={[
             ['How do you plan to fund your education', details.other.fundingPlan],
             ['Specify', details.other.fundingSpecify],
@@ -325,7 +411,7 @@ export function PrintableApplicationSheet({
               'Will the decision to Join the Program depends on you being awarded a scholarship?',
               details.other.scholarshipDependent,
             ],
-            ['Do you need Campus Accomodation?', details.other.campusAccommodation],
+            ['Do you need Campus Accommodation?', details.other.campusAccommodation],
             ['Exceptional Academic Achievements', details.other.academicAchievements],
             ['Professional Achievements', details.other.professionalAchievements],
             [
@@ -345,7 +431,12 @@ export function PrintableApplicationSheet({
         />
       </PrintSection>
 
-      <PrintSection index="10" title="Language Proficiency Details">
+      <PrintSection
+        index="10"
+        title="Language Proficiency Details"
+        count={details.languages.length}
+        compact
+      >
         <PrintTable
           headers={['Language', 'Read', 'Write', 'Speak', 'Certification']}
           rows={details.languages.map((r) => [
@@ -360,6 +451,7 @@ export function PrintableApplicationSheet({
 
       <PrintSection index="11" title="Reference Details">
         <PrintGrid
+          columns={2}
           items={[
             [
               'Were you referred by Alumni or Active Student?',
@@ -393,7 +485,7 @@ export function PrintableApplicationSheet({
         />
       </PrintSection>
 
-      <PrintSection index="12" title="Registration & Form Submission Details">
+      <PrintSection index="12" title="Registration & Form Submission Details" compact>
         <div className="print-timezone">{details.submission.timezone}</div>
         <PrintGrid
           items={[
@@ -405,6 +497,17 @@ export function PrintableApplicationSheet({
           ]}
         />
       </PrintSection>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td className="print-layout-spacer-cell">
+              <div className="print-footer-spacer" aria-hidden="true" />
+            </td>
+          </tr>
+        </tfoot>
+      </table>
 
       <div className="print-footer">
         <span>S P Jain School of Global Management · Confidential Admissions Record</span>

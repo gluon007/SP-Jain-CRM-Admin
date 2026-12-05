@@ -1,5 +1,5 @@
-import logoSymbolUrl from '../../assets/spjain-logo-full.png';
-import wordmarkFillUrl from '../../assets/spjain-wordmark-fill.svg';
+import spjainEmblemUrl from '../../assets/spjain-emblem.png';
+import spjainLogoUrl from '../../assets/spjain-logo.png';
 
 export type InstitutionLogoVariant = 'default' | 'header' | 'compact';
 
@@ -14,11 +14,13 @@ const VARIANT_CLASSES: Record<InstitutionLogoVariant, string> = {
   compact: 'institution-logo institution-logo-sm',
 };
 
-/** Renders the SP Jain emblem and masked wordmark using Vite-bundled assets. */
+/** Renders the official SP Jain School of Global Management logo extracted from institutional brand assets. */
 export function InstitutionLogo({
   variant = 'default',
   decorative = false,
 }: InstitutionLogoProps) {
+  const showMobileEmblem = variant === 'header';
+
   return (
     <div
       className={VARIANT_CLASSES[variant]}
@@ -26,12 +28,18 @@ export function InstitutionLogo({
       aria-label={decorative ? undefined : 'SP Jain School of Global Management'}
       aria-hidden={decorative ? true : undefined}
     >
-      <div className="institution-logo-symbol">
-        <img src={logoSymbolUrl} alt="" />
-      </div>
-      <div className="institution-logo-wordmark">
-        <img src={wordmarkFillUrl} alt="" width="121" height="61" />
-      </div>
+      <img
+        src={spjainLogoUrl}
+        alt=""
+        className={showMobileEmblem ? 'institution-logo-full institution-logo-desktop' : 'institution-logo-full'}
+      />
+      {showMobileEmblem && (
+        <img
+          src={spjainEmblemUrl}
+          alt=""
+          className="institution-logo-emblem"
+        />
+      )}
     </div>
   );
 }

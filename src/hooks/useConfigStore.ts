@@ -12,43 +12,23 @@ import type {
   TermConfigRow,
 } from '../types/crm';
 
+function useUpsertList<T extends { id: string }>(initialItems: T[]) {
+  const [items, setItems] = useState<T[]>(initialItems);
+  const upsert = useCallback((row: T) => {
+    setItems((prev) =>
+      prev.some((item) => item.id === row.id)
+        ? prev.map((item) => (item.id === row.id ? row : item))
+        : [row, ...prev],
+    );
+  }, []);
+  return [items, upsert] as const;
+}
+
 export function useConfigStore() {
-  const [programs, setPrograms] = useState<ProgramConfigRow[]>(INITIAL_PROGRAMS);
-  const [plans, setPlans] = useState<PlanConfigRow[]>(INITIAL_PLANS);
-  const [terms, setTerms] = useState<TermConfigRow[]>(INITIAL_TERMS);
-  const [campuses, setCampuses] = useState<CampusConfigRow[]>(INITIAL_CAMPUSES);
-
-  const upsertProgram = useCallback((row: ProgramConfigRow) => {
-    setPrograms((prev) =>
-      prev.some((item) => item.id === row.id)
-        ? prev.map((item) => (item.id === row.id ? row : item))
-        : [row, ...prev],
-    );
-  }, []);
-
-  const upsertPlan = useCallback((row: PlanConfigRow) => {
-    setPlans((prev) =>
-      prev.some((item) => item.id === row.id)
-        ? prev.map((item) => (item.id === row.id ? row : item))
-        : [row, ...prev],
-    );
-  }, []);
-
-  const upsertTerm = useCallback((row: TermConfigRow) => {
-    setTerms((prev) =>
-      prev.some((item) => item.id === row.id)
-        ? prev.map((item) => (item.id === row.id ? row : item))
-        : [row, ...prev],
-    );
-  }, []);
-
-  const upsertCampus = useCallback((row: CampusConfigRow) => {
-    setCampuses((prev) =>
-      prev.some((item) => item.id === row.id)
-        ? prev.map((item) => (item.id === row.id ? row : item))
-        : [row, ...prev],
-    );
-  }, []);
+  const [programs, upsertProgram] = useUpsertList<ProgramConfigRow>(INITIAL_PROGRAMS);
+  const [plans, upsertPlan] = useUpsertList<PlanConfigRow>(INITIAL_PLANS);
+  const [terms, upsertTerm] = useUpsertList<TermConfigRow>(INITIAL_TERMS);
+  const [campuses, upsertCampus] = useUpsertList<CampusConfigRow>(INITIAL_CAMPUSES);
 
   return {
     programs,
