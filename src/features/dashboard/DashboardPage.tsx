@@ -115,25 +115,25 @@ export function DashboardPage({
     {
       label: 'Drafts',
       count: stats.drafts,
-      color: '#64748b',
+      color: 'var(--stage-draft)',
       filter: 'Draft',
     },
     {
       label: 'Submitted',
       count: stats.submitted,
-      color: '#1d63c5',
+      color: 'var(--stage-submitted)',
       filter: 'Submitted',
     },
     {
       label: 'Pending Docs',
       count: stats.pendingDocs,
-      color: '#f59e0b',
+      color: 'var(--stage-pending)',
       filter: 'Pending Documents',
     },
     {
       label: 'Under Review',
       count: stats.underReview,
-      color: '#059669',
+      color: 'var(--stage-review)',
       filter: 'Under Review',
     },
   ];

@@ -38,7 +38,7 @@ import { WorkspaceModulePage } from './features/workspace/WorkspaceModulePage';
 export default function App() {
   const [page, setPage] = useState<PageId>('Dashboard');
   const [navLayout, setNavLayout] = useState<NavLayout>('top');
-  const [uiVersion, setUiVersion] = useState<UiVersion>('new');
+  const [uiVersion, setUiVersion] = useState<UiVersion>('v3');
   const [detailsEditMode, setDetailsEditMode] = useState(false);
 
   useEffect(() => {
@@ -226,11 +226,12 @@ export default function App() {
         }
         onChangeUiVersion={(nextVersion) => {
           setUiVersion(nextVersion);
-          notify(
-            nextVersion === 'previous'
-              ? 'Switched to Previous calm light layout'
-              : 'Switched to New SP Jain branded layout',
-          );
+          const labels: Record<UiVersion, string> = {
+            v1: 'Switched to Theme v1 (Classic Light)',
+            v2: 'Switched to Theme v2 (Royal Blue & Amber)',
+            v3: 'Switched to Theme v3 (SP Jain Modern)',
+          };
+          notify(labels[nextVersion]);
         }}
         onNotify={notify}
         onOpenAccount={() => setModal({ type: 'my-account' })}

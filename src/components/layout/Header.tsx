@@ -55,25 +55,17 @@ export function Header({
           Admissions workspace
         </span>
 
-        <div className="version-toggle" role="group" aria-label="UI version">
-          <button
-            type="button"
-            aria-pressed={uiVersion === 'previous'}
-            className={
-              uiVersion === 'previous' ? 'version-toggle-btn active' : 'version-toggle-btn'
-            }
-            onClick={() => onChangeUiVersion('previous')}
+        <div className="theme-select-wrap">
+          <select
+            aria-label="Theme"
+            className="theme-select"
+            value={uiVersion}
+            onChange={(e) => onChangeUiVersion(e.target.value as UiVersion)}
           >
-            Previous
-          </button>
-          <button
-            type="button"
-            aria-pressed={uiVersion === 'new'}
-            className={uiVersion === 'new' ? 'version-toggle-btn active' : 'version-toggle-btn'}
-            onClick={() => onChangeUiVersion('new')}
-          >
-            New
-          </button>
+            <option value="v1">Theme v1</option>
+            <option value="v2">Theme v2</option>
+            <option value="v3">Theme v3</option>
+          </select>
         </div>
 
         <button

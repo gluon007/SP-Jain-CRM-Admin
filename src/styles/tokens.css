@@ -4,11 +4,19 @@
    ========================================================================== */
 
 :root,
-:root[data-ui-version='previous'] {
-  /* Previous (Calm Light) with SP Jain Brand Accents */
+:root[data-ui-version='v1'] {
+  /* Theme v1: Classic Calm Light */
   --bg: #f9fafb;
   --surface: #ffffff;
   --surface-subtle: #fcfdfe;
+  --sp-navy: #0b2e59;
+  --sp-ink: #1e293b;
+  --sp-blue: #0e4da4;
+  --sp-blue-hover: #0a3c82;
+  --sp-blue-soft: #eaf2fe;
+  --sp-amber: #f59e0b;
+  --sp-amber-deep: #b45309;
+  --sp-amber-soft: #fff8e1;
   --navy: #0b2e59;
   --accent: #0e4da4;
   --accent-hover: #0a3c82;
@@ -26,10 +34,49 @@
   --space: 8px;
   --panel-shadow: 0 2px 4px rgba(26, 39, 67, 0.02);
   --card-hover-shadow: 0 6px 16px rgba(16, 24, 45, 0.06);
+
+  /* Theme-aware UI & Chart Variables */
+  --btn-primary-bg: #0e4da4;
+  --btn-primary-hover: #0a3c82;
+  --btn-primary-border: #0e4da4;
+  --btn-primary-ink: #ffffff;
+  --panel-head-bg: transparent;
+  --panel-head-border: #edf0f4;
+  --panel-head-amber-bg: transparent;
+  --panel-head-amber-border: #edf0f4;
+  --table-head-bg: #fbfcfe;
+  --table-head-border: #edf0f4;
+  --table-head-ink: #52647d;
+  --table-row-hover: #f6f9fe;
+  --tab-active-ink: #d97706;
+  --tab-active-line: #f59e0b;
+  --tab-pct-active: #eab308;
+  --stage-draft: #64748b;
+  --stage-submitted: #1d63c5;
+  --stage-pending: #f59e0b;
+  --stage-review: #059669;
+
+  /* Theme-aware PDF Print Variables */
+  --print-ink: #0f172a;
+  --print-heading: #0b2e59;
+  --print-eyebrow: #0e4da4;
+  --print-label: #475569;
+  --print-border: #cbd5e1;
+  --print-section-head-bg: #0e4da4;
+  --print-section-head-num: #fde68a;
+  --print-section-accent: #f59e0b;
+  --print-table-head-bg: #f1f5f9;
+  --print-table-head-ink: #0b2e59;
+  --print-table-even-bg: #f8fafc;
+  --print-chip-no-bg: #fef9c3;
+  --print-chip-no-ink: #a16207;
+  --print-chip-no-border: #fde047;
+  --print-chip-no-dot: #eab308;
+  --print-footer-border: #0e4da4;
 }
 
-:root[data-ui-version='new'] {
-  /* New (SP Jain Branded Royal Blue & Warm Amber) — edit colors here */
+:root[data-ui-version='v2'] {
+  /* Theme v2: SP Jain Royal Blue & Warm Amber */
   --bg: #eef3f9;
   --surface: #ffffff;
   --surface-subtle: #f8fafd;
@@ -60,6 +107,144 @@
   --card-hover-shadow:
     0 8px 22px -6px rgba(11, 46, 89, 0.1),
     0 2px 8px -2px rgba(15, 23, 42, 0.05);
+
+  --nav-bg: #0b2e59;
+  --nav-border-bottom: transparent;
+  --nav-item-hover: rgba(255, 255, 255, 0.09);
+  --nav-item-active: rgba(255, 255, 255, 0.14);
+  --nav-active-icon: #fbbf24;
+  --nav-academic-accent: #fbbf24;
+  --env-bg: #fef9ec;
+  --env-ink: #92400e;
+  --env-border: #f6dc9b;
+  --env-dot: #f59e0b;
+  --product-bg: #eff5ff;
+  --product-ink: #0b2e59;
+  --product-border: #d4e3f8;
+  --product-dot: #f59e0b;
+
+  --btn-primary-bg: #0e4da4;
+  --btn-primary-hover: #0a3c82;
+  --btn-primary-border: #0e4da4;
+  --btn-primary-ink: #ffffff;
+  --panel-head-bg: #eef4fc;
+  --panel-head-border: #d9e4f3;
+  --panel-head-amber-bg: #fef7e6;
+  --panel-head-amber-border: #f3e0b5;
+  --table-head-bg: #f5f8fc;
+  --table-head-border: #cfdbe9;
+  --table-head-ink: #0b2239;
+  --table-row-hover: #f8fbff;
+  --tab-active-ink: #d97706;
+  --tab-active-line: #f59e0b;
+  --tab-pct-active: #eab308;
+  --stage-draft: #64748b;
+  --stage-submitted: #1d63c5;
+  --stage-pending: #f59e0b;
+  --stage-review: #059669;
+
+  --print-ink: #0f172a;
+  --print-heading: #0b2e59;
+  --print-eyebrow: #0e4da4;
+  --print-label: #475569;
+  --print-border: #cbd5e1;
+  --print-section-head-bg: #0e4da4;
+  --print-section-head-num: #fde68a;
+  --print-section-accent: #f59e0b;
+  --print-table-head-bg: #f1f5f9;
+  --print-table-head-ink: #0b2e59;
+  --print-table-even-bg: #f8fafc;
+  --print-chip-no-bg: #fef9c3;
+  --print-chip-no-ink: #a16207;
+  --print-chip-no-border: #fde047;
+  --print-chip-no-dot: #eab308;
+  --print-footer-border: #0e4da4;
+}
+
+:root[data-ui-version='v3'] {
+  /* Theme v3: Modern SP Jain Web Palette (Ocean Slate #093051/#00375A, Teal #376C7E, Ice #ECF5FA, Gold #FFC012) */
+  --bg: #f2f6fa;
+  --surface: #ffffff;
+  --surface-subtle: #f7fafd;
+  --sp-navy: #093051;
+  --sp-ink: #093051;
+  --sp-blue: #00375a;
+  --sp-blue-hover: #093051;
+  --sp-blue-soft: #ecf5fa;
+  --sp-amber: #ffc012;
+  --sp-amber-deep: #855800;
+  --sp-amber-soft: #fff5cc;
+  --navy: #093051;
+  --accent: #00375a;
+  --accent-hover: #376c7e;
+  --accent-soft: #ecf5fa;
+  --gold: #ffc012;
+  --warning: #855800;
+  --warning-soft: #fff5cc;
+  --success: #047857;
+  --success-soft: #dcfce7;
+  --border: #dce4ec;
+  --ink: #363940;
+  --ink-strong: #093051;
+  --muted: #5c6e7e;
+  --panel-shadow:
+    0 1px 3px rgba(9, 48, 81, 0.05),
+    0 8px 22px -6px rgba(9, 48, 81, 0.07);
+  --card-hover-shadow:
+    0 10px 26px -6px rgba(9, 48, 81, 0.14),
+    0 3px 10px -2px rgba(55, 108, 126, 0.08);
+
+  --nav-bg: linear-gradient(90deg, #093051 0%, #2b323c 60%, #333945 100%);
+  --nav-border-bottom: #ffc012;
+  --nav-item-hover: rgba(236, 245, 250, 0.12);
+  --nav-item-active: rgba(255, 192, 18, 0.18);
+  --nav-active-icon: #ffc012;
+  --nav-academic-accent: #ffc012;
+  --env-bg: #fff5cc;
+  --env-ink: #6e4800;
+  --env-border: #f4bf35;
+  --env-dot: #ffc012;
+  --product-bg: #ecf5fa;
+  --product-ink: #093051;
+  --product-border: #b8d8ea;
+  --product-dot: #376c7e;
+
+  --btn-primary-bg: #ffc012;
+  --btn-primary-hover: #f4bf35;
+  --btn-primary-border: #e8c23b;
+  --btn-primary-ink: #093051;
+  --panel-head-bg: #ecf5fa;
+  --panel-head-border: #cfe2ee;
+  --panel-head-amber-bg: #fff6d1;
+  --panel-head-amber-border: #f4bf35;
+  --table-head-bg: #edf6fb;
+  --table-head-border: #c9deec;
+  --table-head-ink: #093051;
+  --table-row-hover: #edf6fb;
+  --tab-active-ink: #00375a;
+  --tab-active-line: #ffc012;
+  --tab-pct-active: #855800;
+  --stage-draft: #668796;
+  --stage-submitted: #00375a;
+  --stage-pending: #ffc012;
+  --stage-review: #059669;
+
+  --print-ink: #093051;
+  --print-heading: #093051;
+  --print-eyebrow: #00375a;
+  --print-label: #363940;
+  --print-border: #cbd8e3;
+  --print-section-head-bg: #093051;
+  --print-section-head-num: #ffee94;
+  --print-section-accent: #ffc012;
+  --print-table-head-bg: #ecf5fa;
+  --print-table-head-ink: #093051;
+  --print-table-even-bg: #f4f9fc;
+  --print-chip-no-bg: #ffee94;
+  --print-chip-no-ink: #5c3d00;
+  --print-chip-no-border: #f4bf35;
+  --print-chip-no-dot: #ffc012;
+  --print-footer-border: #093051;
 }
 
 @layer base {
@@ -132,13 +317,15 @@
   }
 }
 
-[data-ui-version='new'] h1 {
+[data-ui-version='v2'] h1,
+[data-ui-version='v3'] h1 {
   font-size: 23px;
   color: var(--sp-ink);
   letter-spacing: -0.02em;
 }
 
-[data-ui-version='new'] h2 {
+[data-ui-version='v2'] h2,
+[data-ui-version='v3'] h2 {
   font-size: 15px;
   color: var(--sp-ink);
   letter-spacing: -0.012em;

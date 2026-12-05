@@ -2,7 +2,7 @@ export type NavGroupId = 'Home' | 'Admissions' | 'Configuration' | 'Administrati
 
 export type NavLayout = 'top' | 'side';
 
-export type UiVersion = 'previous' | 'new';
+export type UiVersion = 'v1' | 'v2' | 'v3';
 
 export type PageId =
   | 'Dashboard'

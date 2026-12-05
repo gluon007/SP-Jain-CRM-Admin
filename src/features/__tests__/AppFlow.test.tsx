@@ -410,26 +410,27 @@ describe('SP Jain Admissions CRM workflows', () => {
     expect(screen.queryByRole('complementary', { name: 'Sidebar navigation' })).not.toBeInTheDocument();
   });
 
-  it('toggles between Previous and New UI versions', async () => {
+  it('switches cleanly between Theme v1, Theme v2, and Theme v3', async () => {
     const user = userEvent.setup();
     render(<App />);
 
-    expect(document.documentElement.dataset.uiVersion).toBe('new');
-    const prevBtn = screen.getByRole('button', { name: 'Previous' });
-    const newBtn = screen.getByRole('button', { name: 'New' });
-    expect(newBtn).toHaveAttribute('aria-pressed', 'true');
-    expect(prevBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(document.documentElement.dataset.uiVersion).toBe('v3');
+    const themeSelect = screen.getByLabelText('Theme') as HTMLSelectElement;
+    expect(Array.from(themeSelect.options).map((o) => o.value)).toEqual(['v1', 'v2', 'v3']);
+    expect(themeSelect.value).toBe('v3');
     expect(screen.queryByText(/A clear view of your admissions pipeline/i)).not.toBeInTheDocument();
 
-    await user.click(prevBtn);
-    expect(document.documentElement.dataset.uiVersion).toBe('previous');
-    expect(prevBtn).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.queryByText(/A clear view of your admissions pipeline/i)).not.toBeInTheDocument();
+    await user.selectOptions(themeSelect, 'v1');
+    expect(document.documentElement.dataset.uiVersion).toBe('v1');
+    expect(themeSelect.value).toBe('v1');
 
-    await user.click(newBtn);
-    expect(document.documentElement.dataset.uiVersion).toBe('new');
-    expect(newBtn).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.queryByText(/A clear view of your admissions pipeline/i)).not.toBeInTheDocument();
+    await user.selectOptions(themeSelect, 'v2');
+    expect(document.documentElement.dataset.uiVersion).toBe('v2');
+    expect(themeSelect.value).toBe('v2');
+
+    await user.selectOptions(themeSelect, 'v3');
+    expect(document.documentElement.dataset.uiVersion).toBe('v3');
+    expect(themeSelect.value).toBe('v3');
   });
 
   it('opens and navigates via mobile slide-over menu drawer', async () => {
