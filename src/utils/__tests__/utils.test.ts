@@ -61,7 +61,7 @@ describe('format utilities', () => {
     expect(getBadgeTone('Verified')).toBe('green');
     expect(getBadgeTone('Paid')).toBe('green');
     expect(getBadgeTone('Active')).toBe('green');
-    expect(getBadgeTone('Under Review')).toBe('blue');
+    expect(getBadgeTone('Submitted')).toBe('blue');
     expect(getBadgeTone('Info')).toBe('blue');
     expect(getBadgeTone('Pending Documents')).toBe('amber');
     expect(getBadgeTone('Incompleted')).toBe('amber');

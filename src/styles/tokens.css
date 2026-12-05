@@ -54,7 +54,6 @@
   --stage-draft: #64748b;
   --stage-submitted: #1d63c5;
   --stage-pending: #f59e0b;
-  --stage-review: #059669;
 
   /* Theme-aware PDF Print Variables */
   --print-ink: #0f172a;
@@ -141,7 +140,6 @@
   --stage-draft: #64748b;
   --stage-submitted: #1d63c5;
   --stage-pending: #f59e0b;
-  --stage-review: #059669;
 
   --print-ink: #0f172a;
   --print-heading: #0b2e59;
@@ -227,7 +225,6 @@
   --stage-draft: #668796;
   --stage-submitted: #00375a;
   --stage-pending: #ffc012;
-  --stage-review: #059669;
 
   --print-ink: #093051;
   --print-heading: #093051;

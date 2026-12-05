@@ -25,7 +25,7 @@ export function getBadgeTone(status: string): BadgeTone {
   ) {
     return 'green';
   }
-  if (normalized.includes('Review') || normalized === 'Info' || normalized === 'Editing') {
+  if (normalized === 'Submitted' || normalized === 'Info' || normalized === 'Editing') {
     return 'blue';
   }
   if (

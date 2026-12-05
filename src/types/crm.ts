@@ -79,11 +79,7 @@ export interface PaymentRecord {
   note?: string;
 }
 
-export type ApplicationStatus =
-  | 'Submitted'
-  | 'Under Review'
-  | 'Pending Documents'
-  | 'Draft';
+export type ApplicationStatus = 'Submitted' | 'Pending Documents' | 'Draft';
 
 export type WorkspacePageId =
   | 'Documents'

@@ -60,11 +60,11 @@ describe('SP Jain Admissions CRM workflows', () => {
       ).toBeInTheDocument();
     }
 
-    // Return Home and verify Review applications CTA filters to Under Review
+    // Return Home and verify View submitted CTA filters to Submitted
     await user.click(screen.getByRole('button', { name: 'Home' }));
-    await user.click(screen.getByRole('button', { name: 'Review applications' }));
-    expect((screen.getByLabelText('Filter status') as HTMLSelectElement).value).toBe('Under Review');
-    expect(screen.getByText('3 applications')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'View submitted' }));
+    expect((screen.getByLabelText('Filter status') as HTMLSelectElement).value).toBe('Submitted');
+    expect(screen.getByText('7 applications')).toBeInTheDocument();
   });
 
   it('closes navbar dropdown on outside click and closes modal on Escape', async () => {

@@ -11,7 +11,6 @@ const STATUS_OPTIONS = [
   'All',
   'Completed',
   'Incompleted',
-  'Under Review',
   'Submitted',
   'Pending Documents',
   'Draft',

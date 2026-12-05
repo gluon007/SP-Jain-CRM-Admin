@@ -19,7 +19,6 @@ export const REVIEWERS = ['Priya Menon', 'Rahul Desai', 'Unassigned'] as const;
 export const APPLICATION_STATUS_FILTERS = [
   'All',
   'Submitted',
-  'Under Review',
   'Pending Documents',
   'Draft',
 ] as const;
@@ -36,12 +35,12 @@ const SAMPLE_APPLICANTS = [
 ] as const;
 
 const INITIAL_STATUSES: ApplicationRecord['status'][] = [
-  'Under Review',
   'Submitted',
-  'Under Review',
+  'Submitted',
+  'Submitted',
   'Submitted',
   'Pending Documents',
-  'Under Review',
+  'Submitted',
   'Submitted',
   'Submitted',
 ];
@@ -76,7 +75,7 @@ export const INITIAL_APPLICATIONS: ApplicationRecord[] = SAMPLE_APPLICANTS.map((
   const programCode = PROGRAM_CODES[program] ?? 'MGB';
   const geo = SAMPLE_GEO[i % SAMPLE_GEO.length];
   const status = INITIAL_STATUSES[i];
-  const isComplete = status === 'Submitted' || status === 'Under Review';
+  const isComplete = status === 'Submitted';
   const hasGeneratedIds = i === 3 || i === 6;
 
   return {
@@ -101,7 +100,7 @@ export const INITIAL_APPLICATIONS: ApplicationRecord[] = SAMPLE_APPLICANTS.map((
     supportReq: geo.country === 'India' ? (i % 2 === 0 ? 'Yes' : 'No') : '0',
     applicationStatus: isComplete ? 'Completed' : 'Incompleted',
     source: 'Website',
-    progress: hasGeneratedIds ? 100 : status === 'Under Review' ? 85 : status === 'Submitted' ? 66.7 : 33.4,
+    progress: hasGeneratedIds ? 100 : status === 'Submitted' ? 66.7 : 33.4,
     applicationNumber: isComplete ? `000002013${50 + i}` : '',
     psApplicationNumber: hasGeneratedIds ? `PS000201${40 + i}` : 'Not Generated',
     emplId: hasGeneratedIds ? `000002009${40 + i}` : '',
@@ -214,7 +213,7 @@ export const DASHBOARD_METRICS: DashboardMetricCard[] = [
     trendClass: 'green-text',
   },
   {
-    label: 'Under review',
+    label: 'Pending documents',
     value: '186',
     trend: '32 new',
     sub: 'in the last 7 days',
@@ -244,7 +243,6 @@ export const DASHBOARD_METRICS: DashboardMetricCard[] = [
 
 export const PIPELINE_STAGES = [
   { label: 'Submitted', count: '412', dotClass: 'navy' },
-  { label: 'Under review', count: '186', dotClass: 'blue-dot' },
   { label: 'Decision pending', count: '64', dotClass: 'gold-dot' },
   { label: 'Accepted', count: '342', dotClass: 'green-dot' },
   { label: 'Other', count: '244', dotClass: 'gray-dot' },

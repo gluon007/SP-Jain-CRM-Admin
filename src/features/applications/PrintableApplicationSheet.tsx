@@ -54,7 +54,7 @@ function PrintValue({ raw }: { raw: string }) {
   if (/^(submitted|uploaded|verified|paid|completed)$/i.test(value)) {
     return <span className="print-chip print-chip-yes">{value}</span>;
   }
-  if (/^(pending|under review|draft|awaited)$/i.test(value)) {
+  if (/^(pending|draft|awaited)$/i.test(value)) {
     return <span className="print-chip print-chip-no">{value}</span>;
   }
 

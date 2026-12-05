@@ -30,7 +30,6 @@ export function DashboardPage({
     const drafts = records.filter((r) => r.status === 'Draft').length;
     const submitted = records.filter((r) => r.status === 'Submitted').length;
     const pendingDocs = records.filter((r) => r.status === 'Pending Documents').length;
-    const underReview = records.filter((r) => r.status === 'Under Review').length;
     const supportIndia = records.filter((r) => r.supportReq === 'Yes').length;
 
     const paidPayments = payments.filter((p) => p.status === 'Y');
@@ -54,7 +53,6 @@ export function DashboardPage({
       drafts,
       submitted,
       pendingDocs,
-      underReview,
       supportIndia,
       paidCount: paidPayments.length,
       pendingPayments,
@@ -82,12 +80,12 @@ export function DashboardPage({
       onClick: () => onNavigate('Registration Details'),
     },
     {
-      label: 'Under review',
-      value: String(stats.underReview),
+      label: 'Submitted applications',
+      value: String(stats.submitted),
       detail: `${stats.pendingDocs} awaiting documents`,
       icon: 'clock',
       toneClass: 'kpi-amber',
-      onClick: () => onNavigate('Registration Details', 'Under Review'),
+      onClick: () => onNavigate('Registration Details', 'Submitted'),
     },
     {
       label: 'Completed forms',
@@ -130,12 +128,6 @@ export function DashboardPage({
       color: 'var(--stage-pending)',
       filter: 'Pending Documents',
     },
-    {
-      label: 'Under Review',
-      count: stats.underReview,
-      color: 'var(--stage-review)',
-      filter: 'Under Review',
-    },
   ];
 
   const attentionQueue: Array<{
@@ -148,13 +140,13 @@ export function DashboardPage({
     filter?: string;
   }> = [
     {
-      title: 'Applications ready for review',
+      title: 'Submitted applications',
       subtitle: 'View submitted applications and check applicant details',
-      count: stats.underReview,
+      count: stats.submitted,
       icon: 'file',
       tone: 'attn-blue',
       target: 'Registration Details',
-      filter: 'Under Review',
+      filter: 'Submitted',
     },
     {
       title: 'Documents pending verification',
@@ -286,9 +278,9 @@ export function DashboardPage({
             <button
               type="button"
               className="text-button"
-              onClick={() => onNavigate('Registration Details', 'Under Review')}
+              onClick={() => onNavigate('Registration Details', 'Submitted')}
             >
-              Review applications <Icon name="arrow" />
+              View submitted <Icon name="arrow" />
             </button>
           </div>
         </section>
@@ -302,7 +294,7 @@ export function DashboardPage({
               <h2>Needs attention</h2>
             </div>
             <span className="attention-total-pill">
-              {stats.underReview + pendingDocsCount + pendingUpdatesCount + stats.pendingPayments}{' '}
+              {stats.submitted + pendingDocsCount + pendingUpdatesCount + stats.pendingPayments}{' '}
               open
             </span>
           </div>
