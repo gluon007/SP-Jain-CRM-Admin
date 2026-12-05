@@ -57,145 +57,145 @@
 
   /* Theme-aware PDF Print Variables */
   --print-ink: #0f172a;
-  --print-heading: #0b2e59;
-  --print-eyebrow: #0e4da4;
+  --print-heading: #070f6e;
+  --print-eyebrow: #070f6e;
   --print-label: #475569;
-  --print-border: #cbd5e1;
-  --print-section-head-bg: #0e4da4;
+  --print-border: #cbd3e6;
+  --print-section-head-bg: #070f6e;
   --print-section-head-num: #fde68a;
   --print-section-accent: #f59e0b;
-  --print-table-head-bg: #f1f5f9;
-  --print-table-head-ink: #0b2e59;
-  --print-table-even-bg: #f8fafc;
+  --print-table-head-bg: #edf1fb;
+  --print-table-head-ink: #070f6e;
+  --print-table-even-bg: #f6f8fe;
   --print-chip-no-bg: #fef9c3;
   --print-chip-no-ink: #a16207;
   --print-chip-no-border: #fde047;
   --print-chip-no-dot: #eab308;
-  --print-footer-border: #0e4da4;
+  --print-footer-border: #070f6e;
 }
 
 :root[data-ui-version='v2'] {
-  /* Theme v2: SP Jain Royal Blue & Warm Amber */
-  --bg: #eef3f9;
+  /* Theme v2: SP Jain #070f6e Royal Blue & Warm Amber */
+  --bg: #eef1f9;
   --surface: #ffffff;
-  --surface-subtle: #f8fafd;
-  --sp-navy: #0b2e59;
-  --sp-ink: #0b2239;
-  --sp-blue: #0e4da4;
-  --sp-blue-hover: #0a3c82;
-  --sp-blue-soft: #eff5ff;
+  --surface-subtle: #f7f8fd;
+  --sp-navy: #070f6e;
+  --sp-ink: #070f6e;
+  --sp-blue: #070f6e;
+  --sp-blue-hover: #111b8c;
+  --sp-blue-soft: #edf1fb;
   --sp-amber: #f59e0b;
   --sp-amber-deep: #b45309;
   --sp-amber-soft: #fef9ec;
-  --navy: #0b2239;
-  --accent: #0e4da4;
-  --accent-hover: #0a3c82;
-  --accent-soft: #eff5ff;
+  --navy: #070f6e;
+  --accent: #070f6e;
+  --accent-hover: #111b8c;
+  --accent-soft: #edf1fb;
   --gold: #f59e0b;
   --warning: #b45309;
   --warning-soft: #fef9ec;
   --success: #047857;
   --success-soft: #ecfdf5;
-  --border: #e2e8f0;
+  --border: #dce0ec;
   --ink: #334155;
   --ink-strong: #0f172a;
-  --muted: #64748b;
+  --muted: #5b6378;
   --panel-shadow:
-    0 1px 3px rgba(15, 23, 42, 0.04),
-    0 6px 18px -4px rgba(15, 23, 42, 0.04);
+    0 1px 3px rgba(7, 15, 110, 0.04),
+    0 6px 18px -4px rgba(7, 15, 110, 0.06);
   --card-hover-shadow:
-    0 8px 22px -6px rgba(11, 46, 89, 0.1),
-    0 2px 8px -2px rgba(15, 23, 42, 0.05);
+    0 8px 22px -6px rgba(7, 15, 110, 0.14),
+    0 2px 8px -2px rgba(7, 15, 110, 0.06);
 
-  --nav-bg: #0b2e59;
+  --nav-bg: #070f6e;
   --nav-border-bottom: transparent;
-  --nav-item-hover: rgba(255, 255, 255, 0.09);
-  --nav-item-active: rgba(255, 255, 255, 0.14);
+  --nav-item-hover: rgba(255, 255, 255, 0.11);
+  --nav-item-active: rgba(255, 255, 255, 0.17);
   --nav-active-icon: #fbbf24;
   --nav-academic-accent: #fbbf24;
   --env-bg: #fef9ec;
   --env-ink: #92400e;
   --env-border: #f6dc9b;
   --env-dot: #f59e0b;
-  --product-bg: #eff5ff;
-  --product-ink: #0b2e59;
-  --product-border: #d4e3f8;
+  --product-bg: #edf1fb;
+  --product-ink: #070f6e;
+  --product-border: #c5cef0;
   --product-dot: #f59e0b;
 
-  --btn-primary-bg: #0e4da4;
-  --btn-primary-hover: #0a3c82;
-  --btn-primary-border: #0e4da4;
+  --btn-primary-bg: #070f6e;
+  --btn-primary-hover: #111b8c;
+  --btn-primary-border: #070f6e;
   --btn-primary-ink: #ffffff;
-  --panel-head-bg: #eef4fc;
-  --panel-head-border: #d9e4f3;
+  --panel-head-bg: #edf1fb;
+  --panel-head-border: #cfd7f0;
   --panel-head-amber-bg: #fef7e6;
   --panel-head-amber-border: #f3e0b5;
-  --table-head-bg: #f5f8fc;
-  --table-head-border: #cfdbe9;
-  --table-head-ink: #0b2239;
-  --table-row-hover: #f8fbff;
+  --table-head-bg: #f3f5fc;
+  --table-head-border: #c9d2ee;
+  --table-head-ink: #070f6e;
+  --table-row-hover: #f5f7fd;
   --tab-active-ink: #d97706;
   --tab-active-line: #f59e0b;
   --tab-pct-active: #eab308;
   --stage-draft: #64748b;
-  --stage-submitted: #1d63c5;
+  --stage-submitted: #070f6e;
   --stage-pending: #f59e0b;
 
   --print-ink: #0f172a;
-  --print-heading: #0b2e59;
-  --print-eyebrow: #0e4da4;
+  --print-heading: #070f6e;
+  --print-eyebrow: #070f6e;
   --print-label: #475569;
-  --print-border: #cbd5e1;
-  --print-section-head-bg: #0e4da4;
+  --print-border: #cbd3e6;
+  --print-section-head-bg: #070f6e;
   --print-section-head-num: #fde68a;
   --print-section-accent: #f59e0b;
-  --print-table-head-bg: #f1f5f9;
-  --print-table-head-ink: #0b2e59;
-  --print-table-even-bg: #f8fafc;
+  --print-table-head-bg: #edf1fb;
+  --print-table-head-ink: #070f6e;
+  --print-table-even-bg: #f6f8fe;
   --print-chip-no-bg: #fef9c3;
   --print-chip-no-ink: #a16207;
   --print-chip-no-border: #fde047;
   --print-chip-no-dot: #eab308;
-  --print-footer-border: #0e4da4;
+  --print-footer-border: #070f6e;
 }
 
 :root[data-ui-version='v3'] {
-  /* Theme v3: Modern SP Jain Web Palette (Ocean Slate #093051/#00375A, Teal #376C7E, Ice #ECF5FA, Gold #FFC012) */
-  --bg: #f2f6fa;
+  /* Theme v3: SP Jain Charcoal Black Nav, Gold CTAs, Ice-Blue UI + #070f6e PDF */
+  --bg: #f4f6f9;
   --surface: #ffffff;
-  --surface-subtle: #f7fafd;
-  --sp-navy: #093051;
-  --sp-ink: #093051;
-  --sp-blue: #00375a;
-  --sp-blue-hover: #093051;
+  --surface-subtle: #f7f8fa;
+  --sp-navy: #2b323c;
+  --sp-ink: #1e2229;
+  --sp-blue: #2b323c;
+  --sp-blue-hover: #454545;
   --sp-blue-soft: #ecf5fa;
   --sp-amber: #ffc012;
   --sp-amber-deep: #855800;
   --sp-amber-soft: #fff5cc;
-  --navy: #093051;
-  --accent: #00375a;
-  --accent-hover: #376c7e;
+  --navy: #2b323c;
+  --accent: #2b323c;
+  --accent-hover: #454545;
   --accent-soft: #ecf5fa;
   --gold: #ffc012;
   --warning: #855800;
   --warning-soft: #fff5cc;
   --success: #047857;
   --success-soft: #dcfce7;
-  --border: #dce4ec;
-  --ink: #363940;
-  --ink-strong: #093051;
-  --muted: #5c6e7e;
+  --border: #dfe3e8;
+  --ink: #454545;
+  --ink-strong: #1e2229;
+  --muted: #5d646e;
   --panel-shadow:
-    0 1px 3px rgba(9, 48, 81, 0.05),
-    0 8px 22px -6px rgba(9, 48, 81, 0.07);
+    0 1px 3px rgba(30, 34, 41, 0.05),
+    0 8px 22px -6px rgba(43, 50, 60, 0.07);
   --card-hover-shadow:
-    0 10px 26px -6px rgba(9, 48, 81, 0.14),
-    0 3px 10px -2px rgba(55, 108, 126, 0.08);
+    0 10px 26px -6px rgba(43, 50, 60, 0.14),
+    0 3px 10px -2px rgba(43, 50, 60, 0.08);
 
-  --nav-bg: linear-gradient(90deg, #093051 0%, #2b323c 60%, #333945 100%);
+  --nav-bg: linear-gradient(90deg, #1c2026 0%, #2b323c 55%, #333945 100%);
   --nav-border-bottom: #ffc012;
-  --nav-item-hover: rgba(236, 245, 250, 0.12);
-  --nav-item-active: rgba(255, 192, 18, 0.18);
+  --nav-item-hover: rgba(255, 255, 255, 0.1);
+  --nav-item-active: rgba(255, 192, 18, 0.2);
   --nav-active-icon: #ffc012;
   --nav-academic-accent: #ffc012;
   --env-bg: #fff5cc;
@@ -203,45 +203,45 @@
   --env-border: #f4bf35;
   --env-dot: #ffc012;
   --product-bg: #ecf5fa;
-  --product-ink: #093051;
-  --product-border: #b8d8ea;
-  --product-dot: #376c7e;
+  --product-ink: #2b323c;
+  --product-border: #c5dbe8;
+  --product-dot: #ffc012;
 
   --btn-primary-bg: #ffc012;
   --btn-primary-hover: #f4bf35;
   --btn-primary-border: #e8c23b;
-  --btn-primary-ink: #093051;
+  --btn-primary-ink: #1e2229;
   --panel-head-bg: #ecf5fa;
   --panel-head-border: #cfe2ee;
   --panel-head-amber-bg: #fff6d1;
   --panel-head-amber-border: #f4bf35;
-  --table-head-bg: #edf6fb;
-  --table-head-border: #c9deec;
-  --table-head-ink: #093051;
+  --table-head-bg: #f1f4f7;
+  --table-head-border: #d5dce3;
+  --table-head-ink: #2b323c;
   --table-row-hover: #edf6fb;
-  --tab-active-ink: #00375a;
+  --tab-active-ink: #1e2229;
   --tab-active-line: #ffc012;
   --tab-pct-active: #855800;
-  --stage-draft: #668796;
-  --stage-submitted: #00375a;
+  --stage-draft: #667385;
+  --stage-submitted: #2b323c;
   --stage-pending: #ffc012;
 
-  --print-ink: #093051;
-  --print-heading: #093051;
-  --print-eyebrow: #00375a;
+  --print-ink: #0f172a;
+  --print-heading: #070f6e;
+  --print-eyebrow: #070f6e;
   --print-label: #363940;
-  --print-border: #cbd8e3;
-  --print-section-head-bg: #093051;
+  --print-border: #cbd3e6;
+  --print-section-head-bg: #070f6e;
   --print-section-head-num: #ffee94;
   --print-section-accent: #ffc012;
-  --print-table-head-bg: #ecf5fa;
-  --print-table-head-ink: #093051;
-  --print-table-even-bg: #f4f9fc;
+  --print-table-head-bg: #edf1fb;
+  --print-table-head-ink: #070f6e;
+  --print-table-even-bg: #f6f8fe;
   --print-chip-no-bg: #ffee94;
   --print-chip-no-ink: #5c3d00;
   --print-chip-no-border: #f4bf35;
   --print-chip-no-dot: #ffc012;
-  --print-footer-border: #093051;
+  --print-footer-border: #070f6e;
 }
 
 @layer base {
