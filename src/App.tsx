@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { CONFIG_PAGES, WORKSPACE_PAGES } from './data/navigation';
 import { DEFAULT_SYSTEM_SETTINGS } from './data/seedData';
-import { useApplicationsStore } from './hooks/useApplicationsStore';
-import { useConfigStore } from './hooks/useConfigStore';
-import { usePaymentsStore } from './hooks/usePaymentsStore';
-import { useToast } from './hooks/useToast';
-import { useWorkspaceStore } from './hooks/useWorkspaceStore';
+import {
+  useApplicationsStore,
+  useConfigStore,
+  usePaymentsStore,
+  useToast,
+  useWorkspaceStore,
+} from './hooks';
 import type {
   ApplicationRecord,
   AppModalState,
@@ -17,23 +19,27 @@ import type {
   UiVersion,
   WorkspacePageId,
 } from './types/crm';
-import { exportApplicationsCsv } from './features/applications/exportApplications';
-import { Footer } from './components/layout/Footer';
-import { Header } from './components/layout/Header';
-import { MobileNavDrawer } from './components/layout/MobileNavDrawer';
-import { Navbar } from './components/layout/Navbar';
-import { PageHeader } from './components/layout/PageHeader';
-import { SidebarNav } from './components/layout/SidebarNav';
+import {
+  Footer,
+  Header,
+  MobileNavDrawer,
+  Navbar,
+  PageHeader,
+  SidebarNav,
+} from './components/layout';
 import { AppModals } from './components/modals/AppModals';
-import { Toast } from './components/ui/Toast';
-import { SystemAdminPage } from './features/admin/SystemAdminPage';
-import { ApplicationDetailsPage } from './features/applications/ApplicationDetailsPage';
-import { ApplicationsPage } from './features/applications/ApplicationsPage';
-import { NewApplicationDrawer } from './features/applications/NewApplicationDrawer';
-import { ConfigManagementPage } from './features/config/ConfigManagementPage';
-import { DashboardPage } from './features/dashboard/DashboardPage';
-import { PaymentsPage } from './features/payments/PaymentsPage';
-import { WorkspaceModulePage } from './features/workspace/WorkspaceModulePage';
+import { Toast } from './components/ui';
+import { SystemAdminPage } from './features/admin';
+import {
+  ApplicationDetailsPage,
+  ApplicationsPage,
+  exportApplicationsCsv,
+  NewApplicationDrawer,
+} from './features/applications';
+import { ConfigManagementPage } from './features/config';
+import { DashboardPage } from './features/dashboard';
+import { PaymentsPage } from './features/payments';
+import { WorkspaceModulePage } from './features/workspace';
 
 export default function App() {
   const [page, setPage] = useState<PageId>('Dashboard');

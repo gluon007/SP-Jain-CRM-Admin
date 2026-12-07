@@ -2,4 +2,6 @@
 @import './styles/tokens.css';
 @import './styles/layout.css';
 @import './styles/components.css';
-@import './styles/pages.css';
+@import './features/dashboard/dashboard.css';
+@import './features/applications/applications.css';
+@import './features/pdf/pdf.css';

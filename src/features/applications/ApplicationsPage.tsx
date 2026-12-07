@@ -1,10 +1,8 @@
 import { useMemo, useState } from 'react';
-import { usePagination } from '../../hooks/usePagination';
+import { usePagination } from '../../hooks';
 import type { ApplicationRecord } from '../../types/crm';
-import { isDateInRange } from '../../utils/date';
-import { Button } from '../../components/ui/Button';
-import { Icon } from '../../components/ui/Icon';
-import { PaginationFooter } from '../../components/ui/PaginationFooter';
+import { Button, Icon, PaginationFooter } from '../../components/ui';
+import { filterApplications } from './applicationFilters';
 import { ApplicationsTable } from './ApplicationsTable';
 
 const STATUS_OPTIONS = [
@@ -90,65 +88,20 @@ export function ApplicationsPage({
     setEndDate('');
   };
 
-  const filtered = useMemo(() => {
-    const term = query.trim().toLowerCase();
-    const psTerm = psAppQuery.trim().toLowerCase();
-
-    const matches = records.filter((record) => {
-      if (term) {
-        const searchable = [
-          record.name,
-          record.email,
-          record.userId,
-          record.applicationNumber,
-          record.psApplicationNumber,
-          record.id,
-          record.programCode,
-          record.city,
-        ]
-          .join(' ')
-          .toLowerCase();
-        if (!searchable.includes(term)) return false;
-      }
-
-      if (psTerm && !record.psApplicationNumber.toLowerCase().includes(psTerm)) {
-        return false;
-      }
-
-      if (statusFilter !== 'All') {
-        const matchesCompletion = record.applicationStatus === statusFilter;
-        const matchesWorkflow = record.status === statusFilter;
-        if (!matchesCompletion && !matchesWorkflow) return false;
-      }
-
-      if (programFilter !== 'All' && record.programCode !== programFilter) {
-        return false;
-      }
-
-      if (cycleFilter !== 'All' && record.admissionCycle !== cycleFilter) {
-        return false;
-      }
-
-      if (!isDateInRange(record.date, startDate, endDate)) {
-        return false;
-      }
-
-      return true;
-    });
-
-    if (!sortAsc) return matches;
-    return [...matches].sort((a, b) => a.name.localeCompare(b.name));
-  }, [
-    records,
-    query,
-    psAppQuery,
-    statusFilter,
-    programFilter,
-    cycleFilter,
-    startDate,
-    endDate,
-    sortAsc,
-  ]);
+  const filtered = useMemo(
+    () =>
+      filterApplications(records, {
+        query,
+        psAppQuery,
+        statusFilter,
+        programFilter,
+        cycleFilter,
+        startDate,
+        endDate,
+        sortAsc,
+      }),
+    [records, query, psAppQuery, statusFilter, programFilter, cycleFilter, startDate, endDate, sortAsc],
+  );
 
   const filteredIds = useMemo(() => new Set(filtered.map((row) => row.id)), [filtered]);
   const activeSelectedIds = useMemo(

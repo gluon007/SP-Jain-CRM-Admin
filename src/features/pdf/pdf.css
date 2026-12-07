@@ -1,0 +1,653 @@
+/* ==========================================================================
+   Dedicated Formal SP Jain Print & PDF Dossier + Preview Modal
+   ========================================================================== */
+
+.print-sheet {
+  display: none;
+  position: relative;
+  background: #ffffff;
+  color: var(--print-ink);
+  font-size: 11px;
+  line-height: 1.55;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.print-watermark {
+  display: none;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  opacity: 0.065;
+}
+
+.print-watermark .institution-logo-full {
+  width: 430px;
+  height: auto;
+}
+
+.print-header,
+.print-section,
+.print-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.print-header {
+  display: block;
+  margin-bottom: 18px;
+}
+
+.print-masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--print-section-accent);
+}
+
+.print-masthead .institution-logo-full {
+  height: 58px;
+  width: auto;
+}
+
+.print-doc-ref {
+  text-align: right;
+  font-size: 9.5px;
+  color: var(--print-label);
+  line-height: 1.5;
+  flex-shrink: 0;
+}
+
+.print-doc-eyebrow {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--print-eyebrow);
+  margin-bottom: 2px;
+}
+
+.print-doc-ref div:nth-child(2) {
+  font-weight: 700;
+  color: var(--print-heading);
+}
+
+.print-applicant-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 13px 16px;
+  margin-top: 12px;
+  background: transparent;
+  border: 1px solid var(--print-border);
+  border-radius: 12px;
+  break-inside: avoid;
+}
+
+.print-table tr,
+.print-footer {
+  break-inside: avoid;
+}
+
+.print-applicant-main {
+  min-width: 0;
+}
+
+.print-applicant-main h1 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  color: var(--print-heading) !important;
+  letter-spacing: -0.02em;
+}
+
+.print-applicant-sub {
+  margin: 0;
+  font-size: 10.5px;
+  color: var(--print-label);
+  font-weight: 500;
+}
+
+.print-applicant-facts {
+  display: flex;
+  gap: 20px;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.print-applicant-facts span {
+  display: block;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.print-applicant-facts strong {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--print-heading);
+}
+
+/* Pagination Table Wrapper (Reserves Bottom Margin for Fixed Repeating Print Footer) */
+.print-layout-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: normal;
+  border: 0;
+}
+
+.print-layout-table tbody tr:hover {
+  background: transparent;
+}
+
+.print-layout-cell,
+.print-layout-spacer-cell {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  vertical-align: top;
+  cursor: default;
+}
+
+.print-footer-spacer {
+  display: none;
+}
+
+/* Section-wise Cards: Bordered Card Container, SP Jain Header, White Text, Yellow Bottom Stroke */
+.print-section {
+  margin-bottom: 16px;
+  border: 1px solid var(--print-border);
+  border-radius: 12px;
+  overflow: visible;
+  background: transparent;
+}
+
+.print-section-compact {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.print-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 15px;
+  background: var(--print-section-head-bg);
+  border-bottom: 3px solid var(--print-section-accent);
+  border-radius: 11px 11px 0 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.print-section-head-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.print-section-num {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--print-section-head-num);
+  letter-spacing: 0.04em;
+}
+
+.print-section-head h2 {
+  font-size: 12.5px;
+  font-weight: 700;
+  margin: 0;
+  color: #ffffff !important;
+  letter-spacing: 0.01em;
+}
+
+.print-section-count {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+
+.print-section-body {
+  padding: 14px 16px;
+}
+
+.print-subblock {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--print-border);
+  border-radius: 10px;
+  background: transparent;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.print-subblock:first-child {
+  margin-top: 0;
+}
+
+.print-subblock h4 {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--print-heading) !important;
+  margin: 0 0 10px;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.print-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+
+.print-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.print-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 6px;
+  border: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.print-row-inline {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 10px;
+  background: var(--print-table-even-bg);
+  border: 1px solid var(--print-border);
+  border-radius: 9px;
+}
+
+.print-row-wide {
+  grid-column: 1 / -1;
+}
+
+.print-label {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--print-label);
+  line-height: 1.4;
+}
+
+.print-row-inline .print-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--print-heading);
+}
+
+.print-value {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--print-ink);
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.print-row-inline .print-value {
+  flex-shrink: 0;
+}
+
+.print-muted {
+  color: var(--muted);
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* Yes / No Chips (Green for Yes, Yellow/Gold for No) */
+.print-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1.5px 9px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.print-chip::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
+.print-chip-yes {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+
+.print-chip-yes::before {
+  background: #16a34a;
+}
+
+.print-chip-no {
+  background: var(--print-chip-no-bg);
+  color: var(--print-chip-no-ink);
+  border: 1px solid var(--print-chip-no-border);
+}
+
+.print-chip-no::before {
+  background: var(--print-chip-no-dot);
+}
+
+.print-bullets {
+  margin: 2px 0 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 3px;
+}
+
+.print-bullets li {
+  line-height: 1.45;
+}
+
+.print-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 6px;
+  font-size: 9.5px;
+  border: 1px solid var(--print-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.print-table th,
+.print-table td {
+  border: 0;
+  border-right: 1px solid var(--print-border);
+  border-bottom: 1px solid var(--print-border);
+  padding: 7px 10px;
+  text-align: left;
+  width: auto;
+}
+
+.print-table th:last-child,
+.print-table td:last-child {
+  border-right: 0;
+}
+
+.print-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.print-table th {
+  background: var(--print-table-head-bg);
+  color: var(--print-table-head-ink);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  height: auto;
+}
+
+.print-table tbody tr:nth-child(even) {
+  background: var(--print-table-even-bg);
+}
+
+.print-empty {
+  margin-top: 6px;
+  padding: 7px 10px;
+  border: 1px solid var(--print-border);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 9.5px;
+}
+
+.print-timezone {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--print-chip-no-bg);
+  color: var(--print-chip-no-ink);
+  border: 1px solid var(--print-chip-no-border);
+  font-weight: 700;
+  font-size: 9px;
+  margin-bottom: 6px;
+}
+
+.print-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 10px;
+  border-top: 2px solid var(--print-footer-border);
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* PDF Preview Modal (Screen View) */
+.pdf-preview-modal {
+  width: min(920px, 100%);
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.pdf-preview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 20px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.pdf-preview-title {
+  min-width: 0;
+}
+
+.pdf-preview-title h2 {
+  font-size: 14.5px;
+  margin: 0;
+  color: var(--sp-navy, var(--navy));
+}
+
+.pdf-preview-title p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 2px 0 0;
+}
+
+.pdf-preview-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.pdf-preview-stage {
+  overflow: auto;
+  padding: 24px;
+  background: #f0f0f0;
+  flex: 1 1 auto;
+}
+
+.pdf-preview-stage .print-sheet {
+  display: block;
+  max-width: 794px;
+  margin: 0 auto;
+  padding: 28px 32px;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(11, 34, 57, 0.14);
+  overflow: clip;
+}
+
+.pdf-preview-stage .print-watermark {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: sticky;
+  top: 46%;
+  height: 0;
+  overflow: visible;
+}
+
+@media (max-width: 640px) {
+  .print-masthead,
+  .print-applicant-header,
+  .print-footer,
+  .pdf-preview-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .print-doc-ref,
+  .print-applicant-facts {
+    text-align: left;
+  }
+  .print-applicant-facts {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+  .print-grid,
+  .print-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .pdf-preview-stage {
+    padding: 10px;
+  }
+  .pdf-preview-stage .print-sheet {
+    padding: 16px;
+  }
+  .pdf-preview-stage .print-watermark .institution-logo-full {
+    width: 260px;
+  }
+  .pdf-preview-actions {
+    width: 100%;
+  }
+  .pdf-preview-actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+  header,
+  nav,
+  .side-nav,
+  .breadcrumb,
+  .page-heading,
+  .details-screen-only,
+  .pdf-preview-toolbar,
+  footer,
+  .toast {
+    display: none !important;
+  }
+  .pdf-preview-overlay {
+    position: static !important;
+    inset: auto !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    display: block !important;
+    z-index: auto !important;
+  }
+  .pdf-preview-modal {
+    width: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  .pdf-preview-stage {
+    padding: 0 !important;
+    background: transparent !important;
+    overflow: visible !important;
+  }
+  .pdf-preview-stage .print-sheet {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+  }
+  .side-shell {
+    display: block !important;
+  }
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .print-sheet {
+    display: block !important;
+  }
+  .print-footer-spacer {
+    display: block !important;
+    height: 38px !important;
+  }
+  .print-footer {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    height: 24px !important;
+    margin: 0 !important;
+    padding: 6px 0 0 !important;
+    background: #ffffff !important;
+    border-top: 2px solid var(--print-footer-border) !important;
+    z-index: 2 !important;
+  }
+  .print-watermark,
+  .pdf-preview-stage .print-watermark {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    height: auto !important;
+    transform: translate(-50%, -50%) !important;
+    opacity: 0.065 !important;
+    z-index: 0 !important;
+  }
+  .print-watermark .institution-logo-full,
+  .pdf-preview-stage .print-watermark .institution-logo-full {
+    width: 460px !important;
+    height: auto !important;
+  }
+}

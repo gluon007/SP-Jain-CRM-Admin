@@ -1,13 +1,10 @@
 import { useMemo, useState } from 'react';
-import { usePagination } from '../../hooks/usePagination';
+import { usePagination } from '../../hooks';
 import type { PaymentChannelTab, PaymentRecord, PaymentStatusCode } from '../../types/crm';
 import { downloadCsv } from '../../utils/csv';
 import { isDateInRange } from '../../utils/date';
-import { Badge } from '../../components/ui/Badge';
-import { Button } from '../../components/ui/Button';
-import { Icon } from '../../components/ui/Icon';
-import { Modal } from '../../components/ui/Modal';
-import { PaginationFooter } from '../../components/ui/PaginationFooter';
+import { Badge, Button, Icon, PaginationFooter } from '../../components/ui';
+import { PaymentDetailModal } from './PaymentDetailModal';
 
 interface PaymentsPageProps {
   payments: PaymentRecord[];
@@ -297,59 +294,13 @@ export function PaymentsPage({
       </section>
 
       {activeRow && (
-        <Modal
-          title="Payment detail"
-          headerAction={<Button onClick={() => setActiveRow(null)}>Close</Button>}
+        <PaymentDetailModal
+          record={activeRow}
+          comment={comment}
+          onCommentChange={setComment}
+          onStatusUpdate={handleStatusUpdate}
           onClose={() => setActiveRow(null)}
-        >
-          <div className="modal-body">
-            <h2>{activeRow.name}</h2>
-            <p>
-              Application No: {activeRow.applicationNo} · {activeRow.program}
-            </p>
-            <Badge>{activeRow.status}</Badge>
-
-            <div className="comparison" style={{ marginTop: 14 }}>
-              <div>
-                <small>AMOUNT TO PAY</small>
-                <h2>
-                  {activeRow.currencyType} {activeRow.amountToPay}
-                </h2>
-              </div>
-              <div>
-                <small>TRANSACTION ID</small>
-                <p>{activeRow.transactionId}</p>
-              </div>
-            </div>
-
-            <p style={{ marginTop: 12 }}>
-              Order Id: <strong>{activeRow.orderId || '—'}</strong> · Paid Amount:{' '}
-              <strong>{activeRow.paidAmount || '0.000'}</strong> · Date: {activeRow.date}
-            </p>
-
-            <label>
-              Reconciliation note
-              <textarea
-                value={comment}
-                onChange={(e) => setComment(e.target.value)}
-                placeholder="Add a note for this payment update"
-              />
-            </label>
-
-            {activeRow.note && <p>Last action: {activeRow.note}</p>}
-
-            <div className="actions">
-              {activeRow.status !== 'Y' && (
-                <Button primary onClick={() => handleStatusUpdate('Y')}>
-                  Mark paid (Y)
-                </Button>
-              )}
-              {activeRow.status !== 'Failed' && (
-                <Button onClick={() => handleStatusUpdate('Failed')}>Mark failed</Button>
-              )}
-            </div>
-          </div>
-        </Modal>
+        />
       )}
     </div>
   );

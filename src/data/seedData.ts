@@ -1,6 +1,5 @@
 import type {
   ApplicationRecord,
-  IconName,
   SystemSettings,
   WorkspacePageId,
   WorkspaceRow,
@@ -207,86 +206,3 @@ export const DEFAULT_SYSTEM_SETTINGS: SystemSettings = {
   email: 'admissions@example.com',
   notifications: true,
 };
-
-export interface DashboardMetricCard {
-  label: string;
-  value: string;
-  trend: string;
-  sub: string;
-  icon: IconName;
-  toneClass: 'mi0' | 'mi1' | 'mi2' | 'mi3';
-  trendClass: 'green-text' | 'gold-text';
-}
-
-export const DASHBOARD_METRICS: DashboardMetricCard[] = [
-  {
-    label: 'Total applications',
-    value: '1,248',
-    trend: '+12.8%',
-    sub: 'vs. previous intake',
-    icon: 'file',
-    toneClass: 'mi0',
-    trendClass: 'green-text',
-  },
-  {
-    label: 'Pending documents',
-    value: '186',
-    trend: '32 new',
-    sub: 'in the last 7 days',
-    icon: 'clock',
-    toneClass: 'mi1',
-    trendClass: 'green-text',
-  },
-  {
-    label: 'Decisions pending',
-    value: '64',
-    trend: '18 priority',
-    sub: 'awaiting a final decision',
-    icon: 'file',
-    toneClass: 'mi2',
-    trendClass: 'gold-text',
-  },
-  {
-    label: 'Offers accepted',
-    value: '342',
-    trend: '+8.4%',
-    sub: 'vs. previous intake',
-    icon: 'check',
-    toneClass: 'mi3',
-    trendClass: 'green-text',
-  },
-];
-
-export const PIPELINE_STAGES = [
-  { label: 'Submitted', count: '412', dotClass: 'navy' },
-  { label: 'Decision pending', count: '64', dotClass: 'gold-dot' },
-  { label: 'Accepted', count: '342', dotClass: 'green-dot' },
-  { label: 'Other', count: '244', dotClass: 'gray-dot' },
-] as const;
-
-export const RECENT_ACTIVITY = [
-  {
-    title: 'Offer accepted',
-    description: 'Ishita Patel accepted the admission offer.',
-    time: '12 minutes ago',
-    icon: 'check' as IconName,
-  },
-  {
-    title: 'Application assigned',
-    description: 'Aarav Mehta assigned to Priya Menon.',
-    time: '38 minutes ago',
-    icon: 'file' as IconName,
-  },
-  {
-    title: 'Documents submitted',
-    description: 'Rohan Kapoor uploaded supporting documents.',
-    time: '1 hour ago',
-    icon: 'file' as IconName,
-  },
-  {
-    title: 'Application received',
-    description: 'A new Global MBA application was submitted.',
-    time: '2 hours ago',
-    icon: 'plus' as IconName,
-  },
-] as const;

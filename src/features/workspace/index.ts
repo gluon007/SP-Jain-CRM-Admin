@@ -1,0 +1,1 @@
+export { WorkspaceModulePage } from './WorkspaceModulePage';

@@ -1,13 +1,11 @@
-import { useEffect, useState, type FormEvent } from 'react';
-import { createUserDetails, type UserDetailSectionId } from '../../data/applicationDetails';
+import { useState, type FormEvent } from 'react';
+import { createUserDetails } from '../../data/applicationDetails';
 import type { ApplicationRecord, UserDetailsData } from '../../types/crm';
-import { getInitials } from '../../utils/format';
-import { Badge } from '../../components/ui/Badge';
-import { Button } from '../../components/ui/Button';
-import { Icon } from '../../components/ui/Icon';
-import { InstitutionLogo } from '../../components/ui/InstitutionLogo';
+import { Badge, Button, Icon, InstitutionLogo } from '../../components/ui';
+import { PdfPreviewModal, triggerPdfPrint } from '../pdf';
+import { ApplicantHeroCard } from './ApplicantHeroCard';
 import { ApplicationDetailSection } from './ApplicationDetailSection';
-import { PrintableApplicationSheet } from './PrintableApplicationSheet';
+import { computeTabProgress, FDS_TABS, type FdsTabId } from './applicationProgress';
 
 interface ApplicationDetailsPageProps {
   record: ApplicationRecord;
@@ -19,139 +17,6 @@ interface ApplicationDetailsPageProps {
     updater: (record: ApplicationRecord) => ApplicationRecord,
   ) => void;
   onNotify: (message: string) => void;
-}
-
-type FdsTabId =
-  | 'Personal'
-  | 'Academic'
-  | 'Experience'
-  | 'Family'
-  | 'Other Details'
-  | 'References';
-
-interface FdsTabDefinition {
-  id: FdsTabId;
-  step: number;
-  stepTitle: string;
-  sections: UserDetailSectionId[];
-}
-
-const FDS_TABS: FdsTabDefinition[] = [
-  {
-    id: 'Personal',
-    step: 1,
-    stepTitle: 'Step 1: Personal Details',
-    sections: ['Personal Details', 'Visa Details'],
-  },
-  {
-    id: 'Academic',
-    step: 2,
-    stepTitle: 'Step 2: Educational Details',
-    sections: [
-      'Educational Details',
-      'Additional Certificate Details',
-      'Evaluation Test Details',
-    ],
-  },
-  {
-    id: 'Experience',
-    step: 3,
-    stepTitle: 'Step 3: Employment Details',
-    sections: ['Employment Details'],
-  },
-  {
-    id: 'Family',
-    step: 4,
-    stepTitle: 'Step 4: Family Details',
-    sections: ['Family Details'],
-  },
-  {
-    id: 'Other Details',
-    step: 5,
-    stepTitle: 'Step 5: Other Details',
-    sections: ['Other Details', 'Language Proficiency Details', 'Document Details'],
-  },
-  {
-    id: 'References',
-    step: 6,
-    stepTitle: 'Step 6: References',
-    sections: ['Reference Details', 'Registration & Form Submission Details'],
-  },
-];
-
-function pctFilled(values: Array<string | undefined>): number {
-  if (values.length === 0) return 0;
-  const filled = values.filter(
-    (v) => Boolean(v && v.trim() && v.trim() !== '--Please Select--'),
-  ).length;
-  return Math.round((filled / values.length) * 100);
-}
-
-function computeTabProgress(
-  record: ApplicationRecord,
-  details: UserDetailsData,
-): Record<FdsTabId, number> {
-  const { education, employment, family, other, reference, submission } = details;
-  return {
-    Personal: pctFilled([
-      record.userId,
-      record.programCode,
-      details.plan,
-      details.campusCode,
-      record.name,
-      details.dateOfBirth,
-      record.email,
-      record.contact,
-      details.passportNumber,
-      details.passportExpiry,
-      record.nationality,
-      record.country,
-      record.city,
-      record.postalCode,
-      details.currentAddress,
-      details.permanentAddress,
-      details.gender,
-      details.maritalStatus,
-    ]),
-    Academic: pctFilled([
-      education.graduation.completionYear,
-      education.graduation.educationType,
-      education.graduation.degree,
-      education.graduation.marksOrGrade,
-      education.graduation.universityOrBoard,
-      education.graduation.instituteOrSchool,
-      education.grade12.instituteOrSchool,
-      education.grade12.marksOrGrade,
-      education.grade10.instituteOrSchool,
-      education.grade10.marksOrGrade,
-      details.evaluationTests.hasEvaluationTest,
-    ]),
-    Experience:
-      employment.rows.length > 0 || employment.hasWorkExperience === 'No'
-        ? 100
-        : employment.hasWorkExperience
-          ? 25
-          : 0,
-    Family: family.length > 0 ? 100 : 0,
-    'Other Details': pctFilled([
-      other.fundingPlan,
-      other.campusAccommodation,
-      other.companySponsored,
-      other.physicalDisability,
-      other.postDegreePlan,
-      other.languageSpoken,
-      details.documents.length > 0 ? 'docs' : '',
-      details.languages.length > 0 ? 'langs' : '',
-    ]),
-    References: pctFilled([
-      reference.heardAboutUs,
-      reference.appliedInPast,
-      reference.referredByAlumni,
-      reference.referredByConsultant,
-      reference.preparingOtherExam,
-      submission.submissionDate,
-    ]),
-  };
 }
 
 export function ApplicationDetailsPage({
@@ -170,15 +35,6 @@ export function ApplicationDetailsPage({
   );
   const [noteDraft, setNoteDraft] = useState('');
   const [pdfPreviewOpen, setPdfPreviewOpen] = useState(false);
-
-  useEffect(() => {
-    if (!pdfPreviewOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setPdfPreviewOpen(false);
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [pdfPreviewOpen]);
 
   const displayedRecord = editing ? draftRecord : record;
   const displayedDetails = editing ? draftDetails : createUserDetails(record);
@@ -222,13 +78,7 @@ export function ApplicationDetailsPage({
       onNotify('Prepared printable User Details document');
     }
 
-    if (typeof window !== 'undefined' && typeof window.print === 'function') {
-      try {
-        window.print();
-      } catch {
-        // Ignore print failures in headless/test environments
-      }
-    }
+    triggerPdfPrint();
   };
 
   const handleSubmitNote = (event: FormEvent) => {
@@ -240,7 +90,6 @@ export function ApplicationDetailsPage({
   };
 
   const notes = record.notes ?? [];
-  const clampedProgress = Math.min(100, Math.max(0, displayedRecord.progress));
 
   return (
     <>
@@ -290,60 +139,7 @@ export function ApplicationDetailsPage({
         </div>
 
         {/* Hierarchical Applicant Summary Card */}
-        <section className="panel applicant-hero" aria-label="Applicant summary">
-          <div className="applicant-hero-top">
-            <div className="applicant-hero-identity">
-              <span className="avatar hero-avatar">{getInitials(displayedRecord.name)}</span>
-              <div className="applicant-hero-heading">
-                <div className="applicant-hero-title">
-                  <h2>{displayedRecord.name}</h2>
-                  <span className="user-id-chip">{displayedRecord.userId}</span>
-                </div>
-                <div className="applicant-hero-statuses">
-                  <Badge>{displayedRecord.status}</Badge>
-                  <Badge>{displayedRecord.applicationStatus}</Badge>
-                </div>
-              </div>
-            </div>
-
-            <div className="applicant-hero-submission">
-              <span className="hero-fact-label">Submitted</span>
-              <strong className="hero-submission-value">
-                {displayedRecord.date} · {displayedRecord.source}
-              </strong>
-            </div>
-          </div>
-
-          <div className="applicant-hero-facts">
-            <div className="hero-fact">
-              <span className="hero-fact-label">Program &amp; Cycle</span>
-              <strong className="hero-fact-value">
-                {displayedRecord.programCode} · {displayedRecord.admissionCycle}
-              </strong>
-            </div>
-            <div className="hero-fact">
-              <span className="hero-fact-label">Campus</span>
-              <strong className="hero-fact-value">{displayedRecord.campus}</strong>
-            </div>
-            <div className="hero-fact hero-fact-email">
-              <span className="hero-fact-label">Email</span>
-              <strong className="hero-fact-value">{displayedRecord.email}</strong>
-            </div>
-            <div className="hero-fact">
-              <span className="hero-fact-label">PS App No</span>
-              <strong className="hero-fact-value">{displayedRecord.psApplicationNumber}</strong>
-            </div>
-            <div className="hero-fact hero-fact-progress">
-              <span className="hero-fact-label">Application Progress</span>
-              <div className="applicant-hero-progress">
-                <span className="progress-track" aria-hidden="true">
-                  <span className="progress-fill" style={{ width: `${clampedProgress}%` }} />
-                </span>
-                <strong>{clampedProgress}%</strong>
-              </div>
-            </div>
-          </div>
-        </section>
+        <ApplicantHeroCard record={displayedRecord} />
 
         {/* Full-Width 6-Tab Registration View */}
         <div className="details-workspace">
@@ -462,38 +258,14 @@ export function ApplicationDetailsPage({
         </div>
       </div>
 
-      {/* Dedicated Formal Print Dossier */}
-      {pdfPreviewOpen ? (
-        <div className="overlay pdf-preview-overlay" onClick={() => setPdfPreviewOpen(false)}>
-          <section
-            className="modal pdf-preview-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-label="SP Jain PDF Export Preview"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="pdf-preview-toolbar">
-              <div className="pdf-preview-title">
-                <h2>SP Jain PDF Export Preview</h2>
-                <p>
-                  {displayedRecord.name} · {displayedRecord.programCode} ({displayedRecord.userId})
-                </p>
-              </div>
-              <div className="pdf-preview-actions">
-                <Button onClick={() => setPdfPreviewOpen(false)}>Close</Button>
-                <Button primary onClick={handlePrintAndSave}>
-                  <Icon name="printer" size={14} /> Download / Print PDF
-                </Button>
-              </div>
-            </div>
-            <div className="pdf-preview-stage">
-              <PrintableApplicationSheet record={displayedRecord} details={displayedDetails} />
-            </div>
-          </section>
-        </div>
-      ) : (
-        <PrintableApplicationSheet record={displayedRecord} details={displayedDetails} />
-      )}
+      {/* Dedicated Formal Print Dossier & Preview Modal */}
+      <PdfPreviewModal
+        open={pdfPreviewOpen}
+        record={displayedRecord}
+        details={displayedDetails}
+        onClose={() => setPdfPreviewOpen(false)}
+        onPrint={handlePrintAndSave}
+      />
     </>
   );
 }

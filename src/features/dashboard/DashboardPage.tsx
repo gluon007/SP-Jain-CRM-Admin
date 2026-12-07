@@ -1,8 +1,13 @@
 import { useMemo } from 'react';
-import type { ApplicationRecord, IconName, PageId, PaymentRecord } from '../../types/crm';
-import { getAvatarTintClass, getInitials } from '../../utils/format';
-import { Badge } from '../../components/ui/Badge';
-import { Icon } from '../../components/ui/Icon';
+import type { ApplicationRecord, PageId, PaymentRecord } from '../../types/crm';
+import { Icon } from '../../components/ui';
+import {
+  buildAttentionQueue,
+  buildKpiCards,
+  buildPipelineStages,
+  computeDashboardStats,
+} from './dashboardStats';
+import { RecentRegistrationsCard } from './RecentRegistrationsCard';
 
 interface DashboardPageProps {
   records: ApplicationRecord[];
@@ -23,165 +28,15 @@ export function DashboardPage({
   onEditApplication,
   onNavigate,
 }: DashboardPageProps) {
-  const stats = useMemo(() => {
-    const total = records.length;
-    const completed = records.filter((r) => r.applicationStatus === 'Completed').length;
-    const incompleted = total - completed;
-    const drafts = records.filter((r) => r.status === 'Draft').length;
-    const submitted = records.filter((r) => r.status === 'Submitted').length;
-    const pendingDocs = records.filter((r) => r.status === 'Pending Documents').length;
-    const supportIndia = records.filter((r) => r.supportReq === 'Yes').length;
-
-    const paidPayments = payments.filter((p) => p.status === 'Y');
-    const pendingPayments = payments.filter((p) => p.status !== 'Y').length;
-    const totalCollected = paidPayments.reduce(
-      (sum, p) => sum + (Number.parseFloat(p.paidAmount || p.amountToPay) || 0),
-      0,
-    );
-
-    const byProgram = Array.from(
-      records.reduce((map, r) => {
-        map.set(r.programCode, (map.get(r.programCode) ?? 0) + 1);
-        return map;
-      }, new Map<string, number>()),
-    );
-
-    return {
-      total,
-      completed,
-      incompleted,
-      drafts,
-      submitted,
-      pendingDocs,
-      supportIndia,
-      paidCount: paidPayments.length,
-      pendingPayments,
-      totalCollected,
-      byProgram,
-    };
-  }, [records, payments]);
+  const stats = useMemo(
+    () => computeDashboardStats(records, payments),
+    [records, payments],
+  );
 
   const recentRows = records.slice(0, 5);
-
-  const kpiCards: Array<{
-    label: string;
-    value: string;
-    detail: string;
-    icon: IconName;
-    toneClass: string;
-    onClick: () => void;
-  }> = [
-    {
-      label: 'Total registrations',
-      value: String(stats.total),
-      detail: `${stats.completed} completed · ${stats.incompleted} in progress`,
-      icon: 'users',
-      toneClass: 'kpi-blue',
-      onClick: () => onNavigate('Registration Details'),
-    },
-    {
-      label: 'Submitted applications',
-      value: String(stats.submitted),
-      detail: `${stats.drafts} drafts · ${stats.pendingDocs} awaiting docs`,
-      icon: 'clock',
-      toneClass: 'kpi-amber',
-      onClick: () => onNavigate('Registration Details', 'Submitted'),
-    },
-    {
-      label: 'Completed forms',
-      value: String(stats.completed),
-      detail:
-        stats.total > 0
-          ? `${Math.round((stats.completed / stats.total) * 100)}% completion rate`
-          : 'No registrations yet',
-      icon: 'check',
-      toneClass: 'kpi-emerald',
-      onClick: () => onNavigate('Registration Details', 'Completed'),
-    },
-    {
-      label: 'Fee payments paid',
-      value: `USD ${stats.totalCollected.toFixed(0)}`,
-      detail: `${stats.paidCount} of ${payments.length} paid · ${stats.pendingPayments} pending/failed`,
-      icon: 'creditCard',
-      toneClass: 'kpi-indigo',
-      onClick: () => onNavigate('Payments'),
-    },
-  ];
-
-  // Mutually exclusive stages summing to total registrations
-  const pipelineStages = [
-    {
-      label: 'Drafts',
-      count: stats.drafts,
-      color: 'var(--stage-draft)',
-      filter: 'Draft',
-    },
-    {
-      label: 'Submitted',
-      count: stats.submitted,
-      color: 'var(--stage-submitted)',
-      filter: 'Submitted',
-    },
-    {
-      label: 'Pending Docs',
-      count: stats.pendingDocs,
-      color: 'var(--stage-pending)',
-      filter: 'Pending Documents',
-    },
-  ];
-
-  const attentionQueue: Array<{
-    title: string;
-    subtitle: string;
-    count: number;
-    icon: IconName;
-    tone: string;
-    target: PageId;
-    filter?: string;
-  }> = [
-    {
-      title: 'Submitted applications',
-      subtitle: 'View submitted applications and check applicant details',
-      count: stats.submitted,
-      icon: 'file',
-      tone: 'attn-blue',
-      target: 'Registration Details',
-      filter: 'Submitted',
-    },
-    {
-      title: 'Draft applications',
-      subtitle: 'Incomplete registrations saved in draft status',
-      count: stats.drafts,
-      icon: 'clock',
-      tone: 'attn-amber',
-      target: 'Registration Details',
-      filter: 'Draft',
-    },
-    {
-      title: 'Documents pending verification',
-      subtitle: 'Verify uploaded applicant documents',
-      count: pendingDocsCount,
-      icon: 'folder',
-      tone: 'attn-emerald',
-      target: 'Documents',
-    },
-    {
-      title: 'Details update requests',
-      subtitle: 'Approve or reject applicant profile changes',
-      count: pendingUpdatesCount,
-      icon: 'edit',
-      tone: 'attn-amber',
-      target: 'Details Update',
-    },
-    {
-      title: 'Pending or failed payments',
-      subtitle: 'Reconcile application fee transactions',
-      count: stats.pendingPayments,
-      icon: 'creditCard',
-      tone: 'attn-indigo',
-      target: 'Payments',
-    },
-  ];
+  const kpiCards = buildKpiCards(stats, payments.length, onNavigate);
+  const pipelineStages = buildPipelineStages(stats);
+  const attentionQueue = buildAttentionQueue(stats, pendingDocsCount, pendingUpdatesCount);
 
   return (
     <div className="dash-stack">
@@ -327,11 +182,7 @@ export function DashboardPage({
                   <strong>{item.title}</strong>
                   <small>{item.subtitle}</small>
                 </span>
-                <span
-                  className={
-                    item.count > 0 ? 'dash-count-pill active' : 'dash-count-pill'
-                  }
-                >
+                <span className={item.count > 0 ? 'dash-count-pill active' : 'dash-count-pill'}>
                   {item.count}
                 </span>
               </button>
@@ -341,101 +192,13 @@ export function DashboardPage({
       </div>
 
       {/* Row 3: Recent Registrations Summary */}
-      <section className="panel">
-        <div className="panel-heading">
-          <div className="panel-heading-title">
-            <span className="panel-heading-icon blue">
-              <Icon name="users" size={16} />
-            </span>
-            <h2>Recent registrations</h2>
-          </div>
-          <button
-            type="button"
-            className="text-button"
-            onClick={() => onNavigate('Registration Details')}
-          >
-            View all registrations <Icon name="arrow" />
-          </button>
-        </div>
-
-        <div className="table-wrap">
-          <table className="dash-recent-table">
-            <thead>
-              <tr>
-                <th>APPLICANT</th>
-                <th>PROGRAM &amp; CYCLE</th>
-                <th>PROGRESS</th>
-                <th>APPLICATION STATUS</th>
-                <th>REVIEW STATUS</th>
-                <th>ACTIONS</th>
-              </tr>
-            </thead>
-            <tbody>
-              {recentRows.map((record, index) => (
-                <tr key={record.id} onClick={() => onOpenApplication(record)}>
-                  <td>
-                    <div className="person">
-                      <span className={`avatar ${getAvatarTintClass(index)}`}>
-                        {getInitials(record.name)}
-                      </span>
-                      <div>
-                        <strong>{record.name}</strong>
-                        <small>{record.userId}</small>
-                      </div>
-                    </div>
-                  </td>
-                  <td>
-                    <strong>{record.programCode}</strong>
-                    <small>{record.admissionCycle}</small>
-                  </td>
-                  <td>
-                    <div className="progress-cell">
-                      <span className="progress-track" aria-hidden="true">
-                        <span
-                          className="progress-fill"
-                          style={{ width: `${Math.min(100, Math.max(0, record.progress))}%` }}
-                        />
-                      </span>
-                      <span>{record.progress}%</span>
-                    </div>
-                  </td>
-                  <td>
-                    <Badge>{record.applicationStatus}</Badge>
-                  </td>
-                  <td>
-                    <Badge>{record.status}</Badge>
-                  </td>
-                  <td onClick={(event) => event.stopPropagation()}>
-                    <div className="dash-row-actions">
-                      <button
-                        type="button"
-                        className="table-link-view"
-                        onClick={() => onOpenApplication(record)}
-                      >
-                        View
-                      </button>
-                      <button
-                        type="button"
-                        className="table-link-edit"
-                        onClick={() => onEditApplication(record)}
-                      >
-                        Edit
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <div className="panel-foot">
-          <span>
-            Showing {recentRows.length} of {records.length} registrations
-          </span>
-          <span className="muted">Session workspace</span>
-        </div>
-      </section>
+      <RecentRegistrationsCard
+        rows={recentRows}
+        totalCount={records.length}
+        onOpenApplication={onOpenApplication}
+        onEditApplication={onEditApplication}
+        onViewAll={() => onNavigate('Registration Details')}
+      />
     </div>
   );
 }
