@@ -111,82 +111,95 @@ export interface EducationBlock {
 }
 
 export interface SemesterMarkRow {
+  type?: 'Year Wise' | 'Semester Wise';
   term: string;
-  maxMarks: string;
   obtainedMarks: string;
-  percentage: string;
+  maxMarks: string;
 }
 
 export interface EvaluationTestRow {
   testName: string;
   score: string;
-  testDate: string;
   registrationNo: string;
+  testDate: string;
 }
 
 export interface CertificateRow {
+  year: string;
+  educationType: string;
   name: string;
   issuer: string;
-  year: string;
-  score: string;
+  city: string;
 }
 
 export interface FamilyMemberRow {
   relation: string;
   name: string;
-  occupation: string;
-  contact: string;
   email: string;
+  contact: string;
+  age: string;
+  qualification: string;
+  occupation: string;
+  annualIncome: string;
+  incomeCurrency: string;
 }
 
 export interface EmploymentRow {
   organization: string;
   designation: string;
+  industry: string;
+  employmentType: string;
+  location: string;
   fromDate: string;
   toDate: string;
-  duration: string;
+  currentlyWorking: string;
+  responsibilities: string;
+  salaryCurrency: string;
+  annualSalary: string;
 }
 
 export interface DocumentRow {
-  type: string;
-  fileName: string;
+  documentName: string;
+  program: string;
+  description: string;
+  size: string;
   uploadedDate: string;
   status: string;
 }
 
 export interface LanguageProficiencyRow {
   language: string;
-  read: string;
-  write: string;
-  speak: string;
-  certification: string;
+  proficiency: string;
 }
 
 export interface UserDetailsData {
-  admissionTermCode: string;
-  plan: string;
-  plan2: string;
-  campusCode: string;
+  specialization: string;
+  secondChoice: string;
+  firstName: string;
+  middleName: string;
+  lastName: string;
   dateOfBirth: string;
   nationalIdType: string;
   nationalityOther: string;
   permanentAddress: string;
   currentAddress: string;
+  sameAddress: string;
   passportNumber: string;
   passportExpiry: string;
   gender: string;
   maritalStatus: string;
   visa: {
     hasVisa: string;
-    validityPeriod: string;
-    visaInformation: string;
-    country: string;
+    visaValidity: string;
+    visaType: string;
+    visaCountry: string;
+    visaNumber: string;
     emiratesId: string;
-    visaId: string;
   };
   education: {
     postGraduation: EducationBlock;
     graduation: EducationBlock;
+    marksType: 'Year Wise' | 'Semester Wise';
     semesterMarks: SemesterMarkRow[];
     grade12: EducationBlock;
     grade10: EducationBlock;
@@ -194,6 +207,11 @@ export interface UserDetailsData {
   evaluationTests: {
     hasEvaluationTest: string;
     rows: EvaluationTestRow[];
+  };
+  englishProficiency: {
+    englishTest: string;
+    englishTestScore: string;
+    englishTestRegistration: string;
   };
   certificates: CertificateRow[];
   family: FamilyMemberRow[];
@@ -203,44 +221,50 @@ export interface UserDetailsData {
   };
   documents: DocumentRow[];
   other: {
-    fundingPlan: string;
-    fundingSpecify: string;
-    dependentsCount: string;
-    scholarshipDependent: string;
-    campusAccommodation: string;
     academicAchievements: string;
+    sportsAchievement: string;
     professionalAchievements: string;
     extraCurricular: string;
-    sportsAchievement: string;
+    sop: string;
+    fundingPlan: string;
+    fundingSpecify: string;
+    scholarshipDependent: string;
+    dependentsCount: string;
+    campusAccommodation: string;
     postDegreePlan: string;
     companySponsored: string;
-    classSession: string;
+    companyName: string;
+    sponsorDetails: string;
     physicalDisability: string;
+    disabilityDetails: string;
     languageSpoken: string;
   };
   languages: LanguageProficiencyRow[];
   reference: {
-    referredByAlumni: string;
+    appliedInPast: string;
+    pastBatch: string;
+    pastApplicationNumber: string;
     referredByConsultant: string;
-    heardAboutUs: string;
     consultantName: string;
+    heardAboutUs: string;
+    referredByAlumni: string;
     alumniName: string;
     alumniEmail: string;
     alumniMobile: string;
     alumniYear: string;
-    appliedInPast: string;
-    pastBatch: string;
-    pastApplicationNumber: string;
     preparingOtherExam: string;
+    examName: string;
     otherExamAndInstitute: string;
+    declarationAccepted: string;
+    originalDocsUndertakingAccepted: string;
   };
   submission: {
     timezone: string;
+    registrationYear: string;
     registrationDate: string;
     registrationTime: string;
     submissionDate: string;
     submissionTime: string;
-    source: string;
   };
 }
 

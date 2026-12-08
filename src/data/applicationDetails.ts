@@ -4,60 +4,55 @@ export const USER_DETAIL_SECTIONS = [
   'Personal Details',
   'Visa Details',
   'Educational Details',
-  'Evaluation Test Details',
   'Additional Certificate Details',
-  'Family Details',
+  'Evaluation Test Details',
   'Employment Details',
-  'Document Details',
+  'Family Details',
   'Other Details',
   'Language Proficiency Details',
+  'Document Details',
   'Reference Details',
   'Registration & Form Submission Details',
 ] as const;
 
 export type UserDetailSectionId = (typeof USER_DETAIL_SECTIONS)[number];
 
-const CAMPUS_CODE_MAP: Record<string, string> = {
-  Dubai: 'DXB',
-  Singapore: 'SGP',
-  Sydney: 'SYD',
-  Mumbai: 'MUM',
-};
-
-const PLAN_CODE_MAP: Record<string, string> = {
-  MGB: 'MGB_MM',
-  GMBA: 'GMBA_FT',
-  BBA: 'BBA_UG',
+const DEFAULT_SPECIALIZATION_MAP: Record<string, string> = {
+  MGB: 'GF - Global Finance',
+  GMBA: 'CM - Consulting Management',
+  BBA: 'Bachelor of Business Administration',
 };
 
 export function createUserDetails(record: ApplicationRecord): UserDetailsData {
   if (record.details) return record.details;
 
   const isCompleted = record.applicationStatus === 'Completed';
-  const campusCode = CAMPUS_CODE_MAP[record.campus] ?? 'SGP';
-  const plan = PLAN_CODE_MAP[record.programCode] ?? `${record.programCode}_FT`;
+  const specialization = DEFAULT_SPECIALIZATION_MAP[record.programCode] ?? 'Not applicable';
+  const isBachelor = ['BBA', 'BDS', 'BEC', 'BMP', 'DSP', 'DIB'].includes(record.programCode);
 
   return {
-    admissionTermCode: '2612',
-    plan,
-    plan2: '',
-    campusCode,
-    dateOfBirth: isCompleted ? '14/03/2001' : '',
-    nationalIdType: 'PASS',
+    specialization,
+    secondChoice: isBachelor ? '' : 'None',
+    firstName: record.firstName,
+    middleName: '',
+    lastName: record.lastName,
+    dateOfBirth: isCompleted ? '2001-03-14' : '',
+    nationalIdType: 'Passport Number',
     nationalityOther: '',
     permanentAddress: isCompleted ? `42 Marine Lines, ${record.city}` : '',
-    currentAddress: `Sector 14, ${record.city}`,
-    passportNumber: isCompleted ? 'SPJNA00000' : '',
-    passportExpiry: isCompleted ? '18/08/2031' : '',
-    gender: '',
-    maritalStatus: '',
+    currentAddress: isCompleted ? `42 Marine Lines, ${record.city}` : '',
+    sameAddress: isCompleted ? 'Yes' : 'No',
+    passportNumber: isCompleted ? 'Z4829104' : '',
+    passportExpiry: isCompleted ? '2031-08-18' : '',
+    gender: isCompleted ? 'Prefer not to say' : '',
+    maritalStatus: isCompleted ? 'Single' : '',
     visa: {
-      hasVisa: '0',
-      validityPeriod: '',
-      visaInformation: '0',
-      country: '0',
+      hasVisa: 'No',
+      visaValidity: '',
+      visaType: '',
+      visaCountry: '',
+      visaNumber: '',
       emiratesId: '',
-      visaId: '',
     },
     education: {
       postGraduation: {
@@ -69,42 +64,45 @@ export function createUserDetails(record: ApplicationRecord): UserDetailsData {
         city: '',
         marksOrGrade: '',
       },
-      graduation: isCompleted
-        ? {
-            completionYear: '2023',
-            educationType: 'Full-Time',
-            instituteOrSchool: 'National College of Commerce',
-            universityOrBoard: 'University of Mumbai',
-            degree: 'Bachelor of Commerce',
-            city: record.city,
-            marksOrGrade: '81.4%',
-          }
-        : {
-            completionYear: '',
-            educationType: '',
-            instituteOrSchool: '',
-            universityOrBoard: '',
-            degree: '',
-            city: '',
-            marksOrGrade: '',
-          },
-      semesterMarks: isCompleted
-        ? [
-            { term: 'Year 1', maxMarks: '100', obtainedMarks: '78', percentage: '78%' },
-            { term: 'Year 2', maxMarks: '100', obtainedMarks: '81', percentage: '81%' },
-            { term: 'Year 3', maxMarks: '100', obtainedMarks: '84', percentage: '84%' },
-          ]
-        : [],
+      graduation:
+        isCompleted && !isBachelor
+          ? {
+              completionYear: '2023',
+              educationType: 'Full Time',
+              instituteOrSchool: 'National College of Commerce',
+              universityOrBoard: 'University of Mumbai',
+              degree: 'Bachelor of Commerce',
+              city: record.city,
+              marksOrGrade: '81.40',
+            }
+          : {
+              completionYear: '',
+              educationType: '',
+              instituteOrSchool: '',
+              universityOrBoard: '',
+              degree: '',
+              city: '',
+              marksOrGrade: '',
+            },
+      marksType: 'Year Wise',
+      semesterMarks:
+        isCompleted && !isBachelor
+          ? [
+              { type: 'Year Wise', term: 'Year 1', obtainedMarks: '78', maxMarks: '100' },
+              { type: 'Year Wise', term: 'Year 2', obtainedMarks: '81', maxMarks: '100' },
+              { type: 'Year Wise', term: 'Year 3', obtainedMarks: '84', maxMarks: '100' },
+            ]
+          : [],
       grade12: isCompleted
         ? {
             completionYear: '2020',
-            educationType: 'Full-Time',
+            educationType: 'Full Time',
             instituteOrSchool: 'Delhi Public School',
             universityOrBoard: 'CBSE',
             degree: '',
             city: record.city,
-            marksOrGrade: '88%',
-            typeOfSchooling: 'Regular',
+            marksOrGrade: '88',
+            typeOfSchooling: 'CBSE',
             gradeType: 'Percentage',
           }
         : {
@@ -121,13 +119,13 @@ export function createUserDetails(record: ApplicationRecord): UserDetailsData {
       grade10: isCompleted
         ? {
             completionYear: '2018',
-            educationType: 'Full-Time',
+            educationType: 'Full Time',
             instituteOrSchool: 'Delhi Public School',
             universityOrBoard: 'CBSE',
             degree: '',
             city: record.city,
-            marksOrGrade: '91%',
-            typeOfSchooling: 'Regular',
+            marksOrGrade: '91',
+            typeOfSchooling: 'CBSE',
             gradeType: 'Percentage',
           }
         : {
@@ -143,40 +141,55 @@ export function createUserDetails(record: ApplicationRecord): UserDetailsData {
           },
     },
     evaluationTests: {
-      hasEvaluationTest: isCompleted ? 'Yes' : '',
+      hasEvaluationTest: isCompleted ? 'Yes' : 'No',
       rows: isCompleted
         ? [
             {
               testName: 'SPJAT',
-              score: '72 / 100',
-              testDate: '10 Jun 2025',
+              score: '72',
               registrationNo: `SPJAT-${record.userId}`,
+              testDate: '2025-06-10',
             },
           ]
         : [],
+    },
+    englishProficiency: {
+      englishTest: isCompleted ? 'IELTS' : '',
+      englishTestScore: isCompleted ? '7.5' : '',
+      englishTestRegistration: isCompleted ? 'IELTS259041' : '',
     },
     certificates: [],
     family: isCompleted
       ? [
           {
-            relation: 'Parent',
-            name: `R. ${record.lastName || 'Mehta'}`,
-            occupation: 'Business',
-            contact: record.contact,
+            relation: 'Father',
+            name: `Rajesh ${record.lastName || 'Mehta'}`,
             email: 'family.contact@example.com',
+            contact: record.contact,
+            age: '52',
+            qualification: "Bachelor's Degree",
+            occupation: 'Business / Self Employed',
+            annualIncome: '1800000',
+            incomeCurrency: 'INR',
           },
         ]
       : [],
     employment: {
-      hasWorkExperience: isCompleted ? 'Yes' : '',
+      hasWorkExperience: isCompleted ? 'Yes' : 'No',
       rows: isCompleted
         ? [
             {
-              organization: 'Northstar Consulting',
+              organization: 'Northstar Consulting Pvt. Ltd.',
               designation: 'Business Analyst',
-              fromDate: 'Jul 2023',
-              toDate: 'Dec 2024',
-              duration: '18 months',
+              industry: 'Consulting',
+              employmentType: 'Full Time',
+              location: record.city,
+              fromDate: '2023-07-01',
+              toDate: '2024-12-31',
+              currentlyWorking: 'No',
+              responsibilities: 'Led cross-market financial modeling and client strategy reviews.',
+              salaryCurrency: 'INR',
+              annualSalary: '950000',
             },
           ]
         : [],
@@ -184,70 +197,75 @@ export function createUserDetails(record: ApplicationRecord): UserDetailsData {
     documents: isCompleted
       ? [
           {
-            type: 'Passport',
-            fileName: 'passport_copy.pdf',
+            documentName: 'passport_copy.pdf',
+            program: record.program,
+            description: 'Valid passport bio page',
+            size: '420 KB',
             uploadedDate: record.date,
             status: 'Submitted',
           },
           {
-            type: 'Graduation Transcript',
-            fileName: 'transcript_sem1_6.pdf',
+            documentName: 'graduation_transcript.pdf',
+            program: record.program,
+            description: 'Consolidated undergraduate marksheet',
+            size: '1.1 MB',
             uploadedDate: record.date,
             status: 'Submitted',
           },
         ]
       : [],
     other: {
-      fundingPlan: isCompleted ? 'Family / Education Loan' : '',
-      fundingSpecify: '',
-      dependentsCount: 'None',
-      scholarshipDependent: isCompleted ? 'No' : '',
-      campusAccommodation: isCompleted ? 'Yes' : '',
       academicAchievements: '',
+      sportsAchievement: '',
       professionalAchievements: '',
       extraCurricular: '',
-      sportsAchievement: '',
-      postDegreePlan: isCompleted
-        ? 'Lead cross-border strategy initiatives in global consulting.'
-        : '',
+      sop: '',
+      fundingPlan: isCompleted ? 'Parents / Family Support' : '',
+      fundingSpecify: '',
+      scholarshipDependent: isCompleted ? 'No' : '',
+      dependentsCount: isCompleted ? '0' : '',
+      campusAccommodation: isCompleted ? 'Yes' : '',
+      postDegreePlan: isCompleted ? 'Join a Multinational Corporation' : '',
       companySponsored: 'No',
-      classSession: '',
+      companyName: '',
+      sponsorDetails: '',
       physicalDisability: 'No',
-      languageSpoken: 'English, Hindi',
+      disabilityDetails: '',
+      languageSpoken: isCompleted ? 'English' : '',
     },
     languages: isCompleted
       ? [
           {
-            language: 'English',
-            read: 'Fluent',
-            write: 'Fluent',
-            speak: 'Fluent',
-            certification: 'IELTS 7.5',
+            language: 'Hindi',
+            proficiency: 'Native / Bilingual',
           },
         ]
       : [],
     reference: {
-      referredByAlumni: 'No',
+      appliedInPast: 'No',
+      pastBatch: '',
+      pastApplicationNumber: '',
       referredByConsultant: 'No',
-      heardAboutUs: 'Website',
       consultantName: '',
+      heardAboutUs: isCompleted ? 'SP Jain Website' : '',
+      referredByAlumni: 'No',
       alumniName: '',
       alumniEmail: '',
       alumniMobile: '',
       alumniYear: '',
-      appliedInPast: 'No',
-      pastBatch: '',
-      pastApplicationNumber: '',
       preparingOtherExam: 'No',
+      examName: '',
       otherExamAndInstitute: '',
+      declarationAccepted: isCompleted ? 'Yes' : 'No',
+      originalDocsUndertakingAccepted: isCompleted ? 'Yes' : 'No',
     },
     submission: {
       timezone: 'Singapore Standard Time (SGT)',
+      registrationYear: '2026',
       registrationDate: record.date,
       registrationTime: record.submittedTime ?? '2:31 PM',
       submissionDate: isCompleted ? record.date : '',
       submissionTime: isCompleted ? (record.submittedTime ?? '10:42 AM') : '',
-      source: record.source,
     },
   };
 }

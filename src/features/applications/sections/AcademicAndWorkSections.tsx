@@ -21,8 +21,8 @@ export function EducationalDetailsSection({ details, editing, onUpdateDetails }:
         blockKey="postGraduation"
         title="Post-Graduation Details"
         tag="Postgraduate"
-        marksLabel="Post-Graduation %/CGPA"
-        degreeLabel="Post Graduate Degree"
+        marksLabel="Post-Graduation % / CGPA"
+        degreeLabel="Post-Graduation Degree"
         block={details.education.postGraduation}
         editing={editing}
         onUpdateDetails={onUpdateDetails}
@@ -31,40 +31,42 @@ export function EducationalDetailsSection({ details, editing, onUpdateDetails }:
         blockKey="graduation"
         title="Graduation Details"
         tag="Undergraduate"
-        marksLabel="Graduation %/CGPA"
+        marksLabel="Graduation % / CGPA"
         degreeLabel="Bachelor's Degree"
         block={details.education.graduation}
         editing={editing}
         onUpdateDetails={onUpdateDetails}
       />
       <FormCard
-        title="Semester/Year-wise Marks Details"
+        title="Semester / Year-Wise Marks"
         tag={`${details.education.semesterMarks.length} entries`}
       >
+        <DetailFieldGrid
+          items={[{ label: 'Select Type', value: details.education.marksType }]}
+        />
         <DetailTable
-          headers={['Semester / Year', 'Max Marks', 'Obtained Marks', 'Percentage']}
+          headers={['Semester / Year', 'Obtained Marks', 'Maximum Marks']}
           rows={details.education.semesterMarks.map((r) => [
             r.term,
-            r.maxMarks,
             r.obtainedMarks,
-            r.percentage,
+            r.maxMarks,
           ])}
         />
       </FormCard>
       <EducationBlockCard
         blockKey="grade12"
-        title="12th Details"
+        title="Year 12"
         tag="Higher Secondary"
-        marksLabel="Final Grade"
+        marksLabel="Y12 Final Grade"
         block={details.education.grade12}
         editing={editing}
         onUpdateDetails={onUpdateDetails}
       />
       <EducationBlockCard
         blockKey="grade10"
-        title="10th Details"
+        title="Grade 10"
         tag="Secondary"
-        marksLabel="Final Grade"
+        marksLabel="G10 Final Grade"
         block={details.education.grade10}
         editing={editing}
         onUpdateDetails={onUpdateDetails}
@@ -78,31 +80,42 @@ export function EvaluationTestSection({ details, editing, onUpdateDetails }: Aca
 
   return (
     <FormCard
-      title="Admission Test Scores Details"
+      title="Admission Test Scores"
       tag={`${details.evaluationTests.rows.length} entries`}
     >
       <DetailFieldGrid
         items={[
           {
-            label: 'Any Evaluation Test',
+            label: 'Have you gone through any Entrance / Evaluation Test?',
             value: details.evaluationTests.hasEvaluationTest,
             editControl: select(
               details.evaluationTests.hasEvaluationTest,
               YES_NO,
               patchGroup('evaluationTests')('hasEvaluationTest'),
-              'Any Evaluation Test',
+              'Have you gone through any Entrance / Evaluation Test?',
             ),
           },
         ]}
       />
       <DetailTable
-        headers={['Test Name', 'Score / Percentile', 'Test Date', 'Registration No']}
+        headers={['Test Type', 'Score / Percentile', 'Registration Number', 'Test Date']}
         rows={details.evaluationTests.rows.map((r) => [
           r.testName,
           r.score,
-          r.testDate,
           r.registrationNo,
+          r.testDate,
         ])}
+      />
+      <DetailFieldGrid
+        columns={3}
+        items={[
+          { label: 'English Test', value: details.englishProficiency.englishTest },
+          { label: 'English Test Score', value: details.englishProficiency.englishTestScore },
+          {
+            label: 'English Test Registration Number',
+            value: details.englishProficiency.englishTestRegistration,
+          },
+        ]}
       />
     </FormCard>
   );
@@ -110,10 +123,16 @@ export function EvaluationTestSection({ details, editing, onUpdateDetails }: Aca
 
 export function CertificatesSection({ details }: { details: UserDetailsData }) {
   return (
-    <FormCard title="Additional Certificate Details" tag={`${details.certificates.length} entries`}>
+    <FormCard title="Additional Certificates" tag={`${details.certificates.length} entries`}>
       <DetailTable
-        headers={['Certificate Name', 'Issuing Organization', 'Year', 'Grade / Score']}
-        rows={details.certificates.map((r) => [r.name, r.issuer, r.year, r.score])}
+        headers={['Year', 'Education Type', 'Certification Name', 'Institute / University', 'City']}
+        rows={details.certificates.map((r) => [
+          r.year,
+          r.educationType,
+          r.name,
+          r.issuer,
+          r.city,
+        ])}
       />
     </FormCard>
   );
@@ -121,10 +140,30 @@ export function CertificatesSection({ details }: { details: UserDetailsData }) {
 
 export function FamilyDetailsSection({ details }: { details: UserDetailsData }) {
   return (
-    <FormCard title="Family Information" tag={`${details.family.length} members`}>
+    <FormCard title="Family Members" tag={`${details.family.length} members`}>
       <DetailTable
-        headers={['Relation', 'Name', 'Occupation', 'Contact', 'Email']}
-        rows={details.family.map((r) => [r.relation, r.name, r.occupation, r.contact, r.email])}
+        headers={[
+          'Relation',
+          'Full Name',
+          'Email',
+          'Contact Number',
+          'Age',
+          'Qualification',
+          'Occupation',
+          'Currency Type',
+          'Annual Income',
+        ]}
+        rows={details.family.map((r) => [
+          r.relation,
+          r.name,
+          r.email,
+          r.contact,
+          r.age,
+          r.qualification,
+          r.occupation,
+          r.incomeCurrency,
+          r.annualIncome,
+        ])}
       />
     </FormCard>
   );
@@ -135,31 +174,39 @@ export function EmploymentDetailsSection({ details, editing, onUpdateDetails }: 
 
   return (
     <FormCard
-      title="Work Experience & Articleship"
+      title="Work Experience, Internship & Articleship"
       tag={`${details.employment.rows.length} entries`}
     >
       <DetailFieldGrid
         items={[
           {
-            label: 'Do you have any work experience',
+            label: 'Do you have any Work Experience, Internship or Articleship?',
             value: details.employment.hasWorkExperience,
             editControl: select(
               details.employment.hasWorkExperience,
               YES_NO,
               patchGroup('employment')('hasWorkExperience'),
-              'Do you have any work experience',
+              'Do you have any Work Experience, Internship or Articleship?',
             ),
           },
         ]}
       />
       <DetailTable
-        headers={['Organization', 'Designation', 'From', 'To', 'Duration']}
+        headers={[
+          'Company / Organisation',
+          'Designation',
+          'Industry Type',
+          'Job Type',
+          'Date of Joining',
+          'Date of Leaving',
+        ]}
         rows={details.employment.rows.map((r) => [
           r.organization,
           r.designation,
+          r.industry,
+          r.employmentType,
           r.fromDate,
           r.toDate,
-          r.duration,
         ])}
       />
     </FormCard>
@@ -168,11 +215,18 @@ export function EmploymentDetailsSection({ details, editing, onUpdateDetails }: 
 
 export function DocumentDetailsSection({ details }: { details: UserDetailsData }) {
   return (
-    <FormCard title="Uploaded Documents" tag={`${details.documents.length} files`}>
+    <FormCard title="UPLOAD DOCUMENT(S)" tag={`${details.documents.length} files`}>
       <DetailTable
-        headers={['Document Type', 'File Name', 'Uploaded Date', 'Status']}
-        rows={details.documents.map((r) => [r.type, r.fileName, r.uploadedDate, r.status])}
-        emptyText="No data available."
+        headers={['Document Name', 'Program', 'Description', 'Size', 'Uploaded', 'Status']}
+        rows={details.documents.map((r) => [
+          r.documentName,
+          r.program,
+          r.description,
+          r.size,
+          r.uploadedDate,
+          r.status,
+        ])}
+        emptyText="No documents uploaded."
       />
     </FormCard>
   );

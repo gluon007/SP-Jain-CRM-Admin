@@ -76,9 +76,10 @@ export function computeTabProgress(
   return {
     Personal: pctFilled([
       record.userId,
-      record.programCode,
-      details.plan,
-      details.campusCode,
+      record.program,
+      record.admissionCycle,
+      record.campus,
+      details.specialization,
       record.name,
       details.dateOfBirth,
       record.email,

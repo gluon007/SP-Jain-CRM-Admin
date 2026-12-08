@@ -165,28 +165,30 @@ describe('SP Jain Admissions CRM workflows', () => {
     expect(personalTab).toHaveAttribute('aria-selected', 'true');
     expect(eduTab).toHaveAttribute('aria-selected', 'false');
     expect(screen.getByText('Step 1: Personal Details')).toBeInTheDocument();
-    expect(screen.getByText('Passport Number')).toBeInTheDocument();
+    expect(within(screen.getByRole('tabpanel')).getByText('Passport / ID Number')).toBeInTheDocument();
 
     // Clicking Academic switches to Step 2: Educational Details (academics, certificates, tests)
     await user.click(eduTab);
     expect(eduTab).toHaveAttribute('aria-selected', 'true');
     expect(personalTab).toHaveAttribute('aria-selected', 'false');
     expect(screen.getByText('Step 2: Educational Details')).toBeInTheDocument();
-    expect(screen.queryByText('Passport Number')).not.toBeInTheDocument();
+    expect(
+      within(screen.getByRole('tabpanel')).queryByText('Passport / ID Number'),
+    ).not.toBeInTheDocument();
     expect(screen.getAllByText('Post-Graduation Details').length).toBeGreaterThanOrEqual(1);
 
-    // Formal print dossier includes all 12 blue-header sections, Yes/No chips & SGT timezone
+    // Formal print dossier matches exact authoritative form sections & system fields (§2, §3, §6, §7)
     const printSheet = screen.getByRole('article', { name: 'Printable User Details' });
-    expect(within(printSheet).getByText('Personal Details')).toBeInTheDocument();
-    expect(within(printSheet).getByText('Educational Details')).toBeInTheDocument();
-    expect(within(printSheet).getByText('Reference Details')).toBeInTheDocument();
+    expect(within(printSheet).getByText('Personal')).toBeInTheDocument();
+    expect(within(printSheet).getByText('Academic')).toBeInTheDocument();
+    expect(within(printSheet).getByText('References')).toBeInTheDocument();
     expect(within(printSheet).getByText('Singapore Standard Time (SGT)')).toBeInTheDocument();
-    expect(printSheet.querySelectorAll('.print-section-head')).toHaveLength(12);
+    expect(printSheet.querySelectorAll('.print-section-head')).toHaveLength(7);
     expect(printSheet.querySelectorAll('.print-chip-yes').length).toBeGreaterThanOrEqual(1);
     expect(printSheet.querySelectorAll('.print-chip-no').length).toBeGreaterThanOrEqual(1);
     expect(printSheet.querySelectorAll('.print-row-inline').length).toBeGreaterThanOrEqual(1);
 
-    // Edit mode, Print & Save, and review notes (no application Accept/Reject approval UI)
+    // Edit mode, Print & Save, and forbidden legacy fields stay absent from PDF (§7)
     await user.click(personalTab);
     await user.click(screen.getByRole('button', { name: 'Edit record' }));
     await user.selectOptions(screen.getByLabelText('Gender'), 'Female');
@@ -200,8 +202,12 @@ describe('SP Jain Admissions CRM workflows', () => {
     expect(
       within(screen.getByRole('region', { name: 'Applicant summary' })).getByText('PS998877'),
     ).toBeInTheDocument();
-    expect(within(printSheet).getAllByText('PS998877').length).toBeGreaterThanOrEqual(1);
-    expect(within(printSheet).getByText('ONLINE APPLICATION DETAILS (2018-19)')).toBeInTheDocument();
+    expect(within(printSheet).queryByText('PS998877')).not.toBeInTheDocument();
+    expect(within(printSheet).queryByText(/Employee ID/i)).not.toBeInTheDocument();
+    expect(within(printSheet).queryByText(/Class Session/i)).not.toBeInTheDocument();
+    expect(within(printSheet).queryByText(/PS Application Number/i)).not.toBeInTheDocument();
+    expect(within(printSheet).queryByText(/Visa ID/i)).not.toBeInTheDocument();
+    expect(within(printSheet).getByText(/ONLINE APPLICATION DETAILS/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Preview PDF/i }));
     const previewDialog = screen.getByRole('dialog', { name: 'SP Jain PDF Export Preview' });
